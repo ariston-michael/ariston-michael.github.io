@@ -636,3 +636,9 @@ No merge, push, deployment or Pages configuration change was made.
 
 Final completed regression run: `PLAYWRIGHT_CHANNEL=chrome npm test -- --project=chromium --project=webkit` — **144/144 passed (1.0m)** against the final webpack static export, zero retries/skips. Includes thirteen viewport widths, short screens, all four case studies, card first-screen layout, live portrait pause/fallback, downloads, navigation/filtering, keyboard order, WCAG scans and the new panel-action regressions.
 
+
+### Approved release validation follow-up
+
+After reconciling the current development release records, the documented `CFFIXED_USER_HOME` workaround restored local Firefox: **72/72 passed**, bringing combined local coverage to 216 checks. PR #14 hosted run 52461266480 passed all source/build/audit/export/release checks and **215 browser tests / 1 expected Linux WebKit H.264 skip**.
+
+Production PR #15's first run (52461912338) found one keyboard-test race: its trace/screenshot showed the asynchronously added portrait pause button focused where the test expected LinkedIn. Wait for the portrait controls before starting the Tab sequence on supported engines; retain every focus/outline assertion and existing Linux media support boundary. No application behavior changes. Lint/types and **30/30 repeated keyboard checks** (ten per local engine, zero retries) passed after this synchronization change. Main/publication remains held for the updated hosted checks.
