@@ -16,7 +16,7 @@ The public `components/card` barrel retains `AristonCard`, `PixelArt`, `PixelAva
 
 ## Portrait
 
-The owner-approved portrait is present as `public/images/ariston-profile.webp` (640×640, 29,492 bytes). The source was the valid 1254×1254 PNG at `/Users/aristonmichael/stellar-portfolio/assests/portraits/my-photo.png`; it remains local and is not committed. Encoding preserves its square composition, strips metadata and uses WebP quality 82. The page checks `public/images/ariston-profile.webp` at build time and otherwise renders the labeled placeholder without requesting a missing image. Add only an owner-approved square portrait (suggested 640×640 WebP under 60 KB), then rebuild and verify alt text, crop and responsive behavior. `portraitSrc={null}` forces the placeholder. Do not use an NFC keychain/product photo or invent a likeness.
+The owner-approved portrait is present as `public/images/ariston-profile.webp` (640×640, 20,124 bytes, no embedded metadata). It is an edited version of the owner's photo, described under Live portrait below; the original 1254×1254 PNG at `/Users/aristonmichael/stellar-portfolio/assests/portraits/my-photo.png` remains local and is not committed. `MEDIA_MANIFEST.md` records checksums for this photo, the clip and the photo they replaced. The page checks `public/images/ariston-profile.webp` at build time and otherwise renders the labeled placeholder without requesting a missing image. Add only an owner-approved square portrait (suggested 640×640 WebP under 60 KB), then rebuild and verify alt text, crop and responsive behavior. `portraitSrc={null}` forces the placeholder. Do not use an NFC keychain/product photo or invent a likeness.
 
 ### Live portrait (2026-12-28)
 
