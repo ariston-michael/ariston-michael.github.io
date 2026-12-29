@@ -69,3 +69,7 @@ The owner supplied a valid 1254×1254 PNG at `assests/portraits/my-photo.png`. I
 ## Published portrait release — complete
 
 Ariston OS and the approved portrait are live at the original HTTPS root, `/card/` and the canonical `/card/ariston-michael.vcf` endpoint (production `7951ddd4…`, successful run 45914031719). Earlier publication/portrait-source blockers above are historical. Remaining manual checks: physical NFC tap/native Contacts import, real-device safe areas, screen readers/toolbar zoom and LinkedIn normal-browser reachability. No private phone number was added.
+
+## Resume title mismatch — open, 2026-12-28
+
+The site says Software Engineering Intern for Spindle Strategy, as confirmed by the owner. The linked resume PDF, checked 2026-12-28, still says Software Developer Intern. Update the PDF in Drive so the two match.

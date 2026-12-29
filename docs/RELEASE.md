@@ -1,3 +1,14 @@
+# Moving portrait and copy update — published 2026-12-28 (America/Toronto)
+
+The owner asked for this website update on 2026-12-28. The release completed successfully.
+
+- Production SHA: `ad6a2ec7ad667111610717b7de92c54a0dbd5f94`, normal merge of [PR #12](https://github.com/ariston-michael/ariston-michael.github.io/pull/12). Its tree exactly matches the reviewed branch head `b53bc0b499a980924d55a6c8930d7a44295b8ebc`: `2ca021e65c1150018784f9cc30ce3e24bab82a78`.
+- [PR #11](https://github.com/ariston-michael/ariston-michael.github.io/pull/11) was merged into development first. PR CI 52441109793 and 52441807021 each passed 200 browser checks with 1 skip.
+- [Approved Pages release 52442451954](https://github.com/ariston-michael/ariston-michael.github.io/actions/runs/52442451954) passed the exact-SHA and Pages checks, audit (zero vulnerabilities), lint/types, release guards, portrait-required six-route/62-file export and the same browser checks, then deployed.
+- The skipped check is portrait playback in WebKit on Linux, which has no reliable H.264 support. Playback was confirmed in WebKit on macOS, both locally and on the live site.
+- The live site passed checks in Chromium, Firefox and WebKit, and serves the photo and clip checksums recorded in MEDIA_MANIFEST.md. See VALIDATION.md for scope.
+- Pages settings, permissions, HTTPS and the root URL are unchanged.
+
 # Ariston OS — published 2026-11-26 (America/Toronto)
 
 The owner explicitly authorized the portrait integration, normal development/main merges and exact-SHA GitHub Pages publication. The release completed successfully; no authentication/security control was bypassed.
@@ -15,7 +26,7 @@ Future publication still requires owner authorization for the reviewed change. W
 
 ## Rollback
 
-Current known-good release: `7951ddd4d4ba929ec6fd0e8fe58f417bb28fed65`, run 45914031719. Previous known-good production: `d8c0fb799f884d0774bc5fbeeaf9d46be308717a`, successful approved runs 45532539835 and 45532448129. No rollback was performed.
+Current known-good release: `ad6a2ec7ad667111610717b7de92c54a0dbd5f94`, run 52442451954. Previous known-good production: `7951ddd4d4ba929ec6fd0e8fe58f417bb28fed65`, run 45914031719. That run is from 2026-11-26, past GitHub's 30-day re-run limit, so returning to it needs a reviewed revert PR. No rollback was performed.
 
 For an authorized rollback, first verify the intended historical SHA/run, eligibility and retained media. Use **Re-run all jobs** on an eligible successful Approved Pages release so it builds that exact historical source under its original approval context; never reset/force-push main or upload the source root. If no eligible run can be rebuilt, prepare a reviewed revert/fix PR and obtain the required rollback authorization, then use the normal exact-SHA workflow. Verify the live result and record it. Detailed historical instructions follow.
 

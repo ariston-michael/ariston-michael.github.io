@@ -208,3 +208,11 @@ Final local pre-release results: **180 Chrome/WebKit checks**, **9 release guard
 - [x] Complete actual-portrait local/three-engine CI checks, merge production PR #9, publish exact main SHA `7951ddd4d4ba929ec6fd0e8fe58f417bb28fed65` via successful run 45914031719, and verify live HTTPS home/card/vCard/photo/routes/accessibility.
 
 Physical NFC/Contacts import and assistive-technology/toolbar-zoom checks remain manual follow-ups. Ariston OS is published; future releases require separate authorization.
+
+## 2026-12-28 — Moving portrait and copy update
+
+- [x] Correct the Spindle Strategy title and impact wording; remove the Chicken Shooter pending-link placeholder.
+- [x] Add the silent moving portrait to `/card/`, with a pause button and photo fallback.
+- [x] Clear all npm audit findings with lockfile-only updates.
+- [x] Publish exact main SHA `ad6a2ec7ad667111610717b7de92c54a0dbd5f94` via run 52442451954 and verify the live site in three engines.
+- [ ] Update the linked resume PDF to match the site; see CONTENT_TODOS.md.
