@@ -11,7 +11,7 @@ export default function NotFound() {
           <h1>A little off desktop.</h1>
           <p>This page isn’t in the workspace. Let’s get you back.</p>
           <Link prefetch={false} href="/" className="button button-primary">
-            Return to Ariston OS ↗
+            Return to Ariston OS
           </Link>
           <a href="/card/" className="back-link">
             Looking for my contact card?

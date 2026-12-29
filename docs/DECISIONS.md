@@ -220,3 +220,7 @@ After the owner’s explicit authorization and green portrait/production PR CI (
 
 **Decision:** Loop a short, silent, AI-animated version of the owner's portrait on `/card/`, over the still photo.
 **Rationale:** Owner request. The photo stays in the static HTML, so the card still works without JavaScript, autoplay or motion. A visible pause button is required because the loop starts by itself and runs longer than five seconds (WCAG 2.2.2). This is the card's only client component.
+
+## 2026-12-29 — Functional, recoverable window controls
+
+At the owner’s request, replace decorative chrome with shared client window state for every portfolio panel and the standalone contact card. Minimize collapses content, maximize expands to an inset scrollable viewport and close leaves a focusable reopen action, so recruiter content stays recoverable. Escape restores maximized windows. Hide controls without JavaScript and retain server-rendered content/static vCard generation. Share an original computer icon, remove decorative link arrows and delete the contact card’s blue ghost-window decoration. No dependencies or publication changes.

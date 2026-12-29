@@ -4,6 +4,7 @@ import { projects } from "@/lib/content";
 import { ProjectVisual } from "./ProjectVisual";
 import { WindowBar } from "./OSWindow";
 import Image from "next/image";
+import { WindowFrame } from "./WindowFrame";
 const filters = ["All projects", "Web & data", "Interactive"] as const;
 type Filter = (typeof filters)[number];
 export function ProjectExplorer() {
@@ -16,12 +17,14 @@ export function ProjectExplorer() {
         : ["aircontrol", "chicken"].includes(project.id)),
   );
   return (
-    <section
+    <WindowFrame
+      as="section"
+      title="projects.folder"
+      bar={<WindowBar title="projects.folder" meta="04 items" />}
       id="projects"
       className="os-window explorer"
-      aria-labelledby="projects-title"
+      labelledBy="projects-title"
     >
-      <WindowBar title="projects.folder" meta="04 items" />
       <noscript>
         <style>{`.filter-group { display: none; }`}</style>
       </noscript>
@@ -62,7 +65,6 @@ export function ProjectExplorer() {
           >
             <div className="file-label">
               <span aria-hidden="true">▤</span> {project.id}.project{" "}
-              <span aria-hidden="true">↗</span>
             </div>
             <a
               className="project-preview"
@@ -100,7 +102,7 @@ export function ProjectExplorer() {
               </ul>
               <div className="project-actions">
                 <a href={`/projects/${project.id}/`}>
-                  Open case study <span aria-hidden="true">↗</span>
+                  Open case study
                 </a>
                 {project.repositoryUrl ? (
                   <a
@@ -109,7 +111,7 @@ export function ProjectExplorer() {
                     rel="noopener noreferrer"
                     aria-label={`${project.name} source on GitHub`}
                   >
-                    Source ↗
+                    Source
                   </a>
                 ) : null}
               </div>
@@ -123,6 +125,6 @@ export function ProjectExplorer() {
         </span>
         <span aria-hidden="true">▧</span>
       </div>
-    </section>
+    </WindowFrame>
   );
 }

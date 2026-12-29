@@ -609,3 +609,36 @@ Independent post-deployment Chrome smoke check `/private/tmp/ariston-os-live.cjs
 The prior local 130-test pass and Lighthouse results above remain valid for the same application source. The source high-resolution PNG is unchanged and uncommitted; only the 29,492-byte WebP is published. Fresh pre-release external checks verified GitHub/resume reachability and the actual signed-out correct-name Drive viewer; LinkedIn blocked automated access with 999 without any bypass. Physical NFC scan, actual native iOS/Android address-book import, real-device safe areas, screen-reader/toolbar-zoom review and normal-browser LinkedIn confirmation remain manual checks, not claimed as completed.
 
 Deployment/rollback and physical NFC instructions are current in RELEASE.md. Post-release documentation is synchronized through development; the published SHA remains the exact verified production commit above.
+
+## 2026-12-28 — Moving portrait and copy update: published
+
+**Local, macOS, clean install:** npm audit (zero vulnerabilities), lint, types, release guards, default Turbopack build and export verification (six routes/62 files, also with `REQUIRE_PORTRAIT=1`) pass. **201/201 Playwright checks passed**, 67 each in Chromium, Firefox and WebKit, with no skips.
+
+**Firefox now runs on this Mac.** The `Could not find profile folder` launch failure recorded above is avoided by setting `CFFIXED_USER_HOME` to a throwaway folder that contains `Library/Application Support`, `Library/Caches` and `Library/Preferences`. Changing `TMPDIR` or only `HOME` does not help.
+
+**Hosted:** PR #11 run 52441109793, PR #12 run 52441807021 and release run 52442451954 each passed 200 checks with 1 skip: portrait playback in WebKit on Linux, which has no reliable H.264 support. Development-push run 52441785496 was cancelled in favor of the PR run on the same commit and is not counted.
+
+**Live site, in Chromium, Firefox and WebKit on macOS:** the portrait plays and pauses at 390px, only the photo shows under reduced motion, the corrected copy is present, and no console errors or error responses occurred. Over HTTP: all six canonical pages with their scripts and styles, robots, sitemap, social image, custom 404, contact file without a phone number, approved photo and clip checksums, and partial requests for the clip. The resume link opens signed out.
+
+Not tested: physical phones, NFC scanning, native contact import, screen readers and Lighthouse.
+
+## 2026-12-29 — Functional window controls and visual cleanup
+
+Local branch `fix/portfolio-copy`; existing untracked `assests/` left untouched. Removed decorative link arrows, shared an original computer brand mark, added minimize/maximize/close/reopen to every workspace panel and the standalone card, and removed the card's blue ghost-window decoration. Static vCard endpoint and approved contact/media files are unchanged.
+
+- Lint, strict typecheck, `npm run build -- --webpack`, six-route/73-file export verification and all nine release-policy tests passed.
+- Default `npm run build` (Turbopack) stalled without a result and was interrupted; it is not claimed as passing.
+- Initial interaction regressions caught focus landing on hidden chrome and minimized panels growing in flex/grid layouts. Both were repaired in the application. The focused final Chrome/WebKit action suite passed 10/10, covering every panel at 320/1440px, Escape restore, close/reopen keyboard focus and no-JavaScript controls.
+- The attempted three-engine run encountered Firefox launch failures (`Could not find profile folder`) before application assertions; changing the temporary directory did not resolve it. Firefox validation remains pending on a working host.
+- Desktop home/card screenshots were visually inspected outside Git (`/tmp/ariston-workspace.png`, `/tmp/ariston-card.png`). Responsive, keyboard, no-JavaScript, reduced-motion, vCard and automated WCAG coverage are included in the browser suite; physical-device/screen-reader checks were not performed.
+
+No merge, push, deployment or Pages configuration change was made.
+
+Final completed regression run: `PLAYWRIGHT_CHANNEL=chrome npm test -- --project=chromium --project=webkit` — **144/144 passed (1.0m)** against the final webpack static export, zero retries/skips. Includes thirteen viewport widths, short screens, all four case studies, card first-screen layout, live portrait pause/fallback, downloads, navigation/filtering, keyboard order, WCAG scans and the new panel-action regressions.
+
+
+### Approved release validation follow-up
+
+After reconciling the current development release records, the documented `CFFIXED_USER_HOME` workaround restored local Firefox: **72/72 passed**, bringing combined local coverage to 216 checks. PR #14 hosted run 52461266480 passed all source/build/audit/export/release checks and **215 browser tests / 1 expected Linux WebKit H.264 skip**.
+
+Production PR #15's first run (52461912338) found one keyboard-test race: its trace/screenshot showed the asynchronously added portrait pause button focused where the test expected LinkedIn. Wait for the portrait controls before starting the Tab sequence on supported engines; retain every focus/outline assertion and existing Linux media support boundary. No application behavior changes. Lint/types and **30/30 repeated keyboard checks** (ten per local engine, zero retries) passed after this synchronization change. Main/publication remains held for the updated hosted checks.

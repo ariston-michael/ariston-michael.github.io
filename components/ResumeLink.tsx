@@ -10,7 +10,7 @@ export function ResumeLink() {
     >
       Resume{" "}
       <span className="todo-inline">
-        Google Drive <span aria-hidden="true">↗</span>
+        Google Drive
       </span>
     </a>
   );

@@ -154,9 +154,7 @@ div[id] {
   padding: 4px;
   letter-spacing: -10px;
 }
-.brand-icon span {
-  margin-top: 12px;
-}
+.brand-icon svg { width: 100%; height: 100%; }
 .site-header nav ul {
   display: flex;
   flex-wrap: wrap;
@@ -1255,7 +1253,7 @@ div[id] {
     display: grid;
     grid-template-columns: 1fr 1fr;
   }
-  .buddy-window > .window-bar {
+  .buddy-window .window-bar {
     grid-column: 1/-1;
   }
   .buddy-art {
@@ -1434,3 +1432,9 @@ div[id] {
     border-color: CanvasText;
   }
 }
+
+/* Leave room for working title-bar controls on narrow windows. */
+.window-bar { flex-wrap: wrap; gap: 4px 8px; padding-block: 0; min-height: 48px; }
+@media (max-width: 480px) { .window-meta { display: none; } .window-bar { gap: 4px; padding-inline: 6px; } }
+.welcome-sidebar > [data-window-state="minimized"],
+.welcome-sidebar > [data-window-state="closed"] { align-self: stretch; }
