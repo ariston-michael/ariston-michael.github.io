@@ -215,3 +215,8 @@ Both requested folders were checked. The actual valid source is in the existing 
 ## 2026-11-26 — Publish the verified portrait-backed release
 
 After the owner’s explicit authorization and green portrait/production PR CI (195 checks each), normally merge PR #9 and publish exact main `7951ddd4d4ba929ec6fd0e8fe58f417bb28fed65` using the existing manual exact-SHA workflow. Its fresh audit, portrait-required export and all 195 browser checks passed before official out/-only deployment (run 45914031719). Keep Actions-based Pages, HTTPS/root URL and permissions unchanged. Independently verify public card/photo checksum/vCard/native download, routes/assets and browser accessibility; retain actual native phone/NFC import as manual work. Synchronize post-release evidence through development without changing the published main SHA or rewriting history.
+
+## 2026-12-28 — Live portrait on the contact card
+
+**Decision:** Loop a short, silent, AI-animated version of the owner's portrait on `/card/`, over the still photo.
+**Rationale:** Owner request. The photo stays in the static HTML, so the card still works without JavaScript, autoplay or motion. A visible pause button is required because the loop starts by itself and runs longer than five seconds (WCAG 2.2.2). This is the card's only client component.

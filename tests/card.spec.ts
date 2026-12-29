@@ -1,6 +1,14 @@
 import { expect, test, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { cardLinks, cardProfile, vCardPath } from "../lib/card";
+import { existsSync } from "node:fs";
+import {
+  cardLinks,
+  cardProfile,
+  livePortraitPublicPath,
+  vCardPath,
+} from "../lib/card";
+
+const hasLivePortrait = existsSync(`public${livePortraitPublicPath}`);
 
 const widths = [
   320, 360, 375, 390, 414, 430, 600, 768, 820, 1024, 1280, 1440, 1920, 2560,
@@ -184,6 +192,50 @@ test.describe("Ariston OS contact card", () => {
     expect(failures).toEqual([]);
   });
 
+  test("moving portrait plays silently and can be paused", async ({
+    page,
+    browserName,
+  }) => {
+    test.skip(!hasLivePortrait, "No live portrait clip in this build.");
+    test.skip(
+      browserName === "webkit" && process.platform !== "darwin",
+      "Playwright WebKit on Linux has no reliable H.264 playback.",
+    );
+    const failures = await openCard(page, 390);
+    const clip = page.locator("[data-live-portrait]");
+    await expect(clip).toHaveAttribute("data-live-portrait", "ready");
+    await expect(clip).toHaveAttribute("aria-hidden", "true");
+    expect(
+      await clip.evaluate((el: HTMLVideoElement) => [
+        el.muted,
+        el.loop,
+        el.paused,
+      ]),
+    ).toEqual([true, true, false]);
+    const pause = page.getByRole("button", { name: "Pause moving portrait" });
+    const box = await pause.boundingBox();
+    expect(box?.width).toBeGreaterThanOrEqual(24);
+    expect(box?.height).toBeGreaterThanOrEqual(24);
+    await pause.click();
+    const play = page.getByRole("button", { name: "Play moving portrait" });
+    await expect(play).toBeVisible();
+    expect(await clip.evaluate((el: HTMLVideoElement) => el.paused)).toBe(true);
+    await play.click();
+    await expect(pause).toBeVisible();
+    await expect(page.locator('[data-portrait="photo"]')).toHaveCount(1);
+    expect(failures).toEqual([]);
+  });
+
+  test("moving portrait falls back to the photo", async ({ page }) => {
+    test.skip(!hasLivePortrait, "No live portrait clip in this build.");
+    await page.route("**/*.mp4", (route) => route.abort());
+    await openCard(page, 390);
+    await expect(page.locator('[data-portrait="photo"]')).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: /moving portrait/ }),
+    ).toHaveCount(0);
+  });
+
   test("keyboard order follows the visual order with a visible focus ring", async ({
     page,
     browserName,
@@ -196,6 +248,11 @@ test.describe("Ariston OS contact card", () => {
     await openCard(page, 390);
     await page.keyboard.press(tab);
     await expect(page.locator(".skip-link")).toBeFocused();
+    const toggle = page.getByRole("button", { name: /moving portrait/ });
+    if ((await toggle.count()) > 0) {
+      await page.keyboard.press(tab);
+      await expect(toggle).toBeFocused();
+    }
     for (const id of actionOrder) {
       await page.keyboard.press(tab);
       const action = page.locator(`[data-action="${id}"]`);
@@ -246,6 +303,8 @@ test.describe("Ariston OS contact card", () => {
       ),
     );
     expect(names).toEqual(["none", "none"]);
+    await expect(page.locator("[data-live-portrait]")).toHaveCount(0);
+    await expect(page.locator("[data-portrait]")).toBeVisible();
   });
 
   test("publishes card SEO metadata", async ({ page }) => {
