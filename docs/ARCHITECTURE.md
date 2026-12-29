@@ -23,7 +23,7 @@ Legacy rocket/cosmic/showcase modules remain unused historical source, not homep
 
 ## Content and media
 
-`lib/content.ts` and `docs/ABOUT_ME.md` retain the approved content/contacts. `MEDIA_MANIFEST.md` still governs original concepts and the owner-approved 1120×640 FireGuard simulation crop. Wider recording/map/photo assets remain forbidden in export. The owner-approved portrait is encoded as a 640×640, 29,492-byte WebP with stripped metadata; the high-resolution PNG stays outside Git. No project URL, role, result or media is invented.
+`lib/content.ts` and `docs/ABOUT_ME.md` retain the approved content/contacts. `MEDIA_MANIFEST.md` still governs original concepts and the owner-approved 1120×640 FireGuard simulation crop. Wider recording/map/photo assets remain forbidden in export. The owner-approved portrait is a 640×640, 20,124-byte WebP without metadata, and `/card/` layers an optional silent 640×640 MP4 loop over it. Both are AI-edited from the owner's photo at the owner's request, as recorded in `MEDIA_MANIFEST.md`; the high-resolution PNG stays outside Git. No project URL, role, result or media is invented.
 
 ## Verification
 

@@ -31,4 +31,13 @@ Before reintroducing wider FireGuard screenshots/video, identify the map provide
 
 Source: `/Users/aristonmichael/stellar-portfolio/assests/portraits/my-photo.png`, valid nonempty PNG, 1254×1254 RGB, 1,931,193 bytes. The owner explicitly supplied/approved this portrait for the card and deployment. This is not the NFC keychain image. Source remains uncommitted and untouched.
 
-Published derivative: `public/images/ariston-profile.webp`, 640×640, **29,492 bytes**, SHA-256 `d88c4fe46c1df1e45b8400bcca253660cad66d2a69bf8c3391e85b7c9e3030af`. Sharp WebP quality 82/effort 6, orientation normalization, proportional inside resize, no crop/stretch/facial edits and no EXIF. The existing square card frame uses centered `object-fit: cover`; because source/output/frame are square, no additional facial cropping or distortion is introduced. Alt text: “Portrait of Ariston Michael”.
+First published derivative, replaced on 2026-12-28 by the files below: `public/images/ariston-profile.webp`, 640×640, 29,492 bytes, SHA-256 `d88c4fe46c1df1e45b8400bcca253660cad66d2a69bf8c3391e85b7c9e3030af`. Sharp WebP quality 82/effort 6, orientation normalization, proportional inside resize, no crop/stretch/facial edits and no EXIF. The existing square card frame uses centered `object-fit: cover`; because source/output/frame are square, no additional facial cropping or distortion is introduced. Alt text: “Portrait of Ariston Michael”.
+
+## Contact portrait with plain background and motion — 2026-12-28
+
+| Path under public/ | Provenance | Dimensions / bytes | SHA-256 |
+| --- | --- | --- | --- |
+| `images/ariston-profile.webp` | The portrait above with its black circular surround replaced by plain grey and slightly wider framing | 640×640 / 20,124 bytes | `2992028ae4a672e156f7309565e03260e95d09dc79d91f98b59211d216561dc9` |
+| `media/ariston-portrait.mp4` | Motion generated from the same portrait; 5 s loop, H.264, no audio track | 640×640 / 262,980 bytes | `10ec35fe371c8719b6802a9d00d854de00350df22a4f2a1d99c30038310024f2` |
+
+Both files are AI-edited with Higgsfield from the owner's own photo at the owner's request, so the no-crop and no-facial-edit statement above covers only the replaced file. Neither contains EXIF or location metadata. The square card frame and alt text are unchanged. Replace both files together; see `CARD_INTEGRATION.md`.
