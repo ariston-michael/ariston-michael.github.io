@@ -1463,6 +1463,17 @@ div[id] {
   padding: 4px 14px;
   font: 11px/1.5 var(--os-display);
 }
+.project-demo figcaption button {
+  min-height: 45px;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  font: bold 13px var(--os-display);
+}
+.project-demo figcaption button:hover {
+  text-decoration: underline;
+}
 .project-demo figcaption a {
   display: inline-flex;
   align-items: center;
@@ -1477,4 +1488,33 @@ div[id] {
 }
 .case-study > .project-demo {
   margin-bottom: 32px;
+}
+
+#arcade .window-bar {
+  background: var(--sage);
+}
+.arcade-launch {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 28px;
+  align-items: center;
+  padding: 32px 36px;
+}
+.arcade-launch h2 {
+  margin: 6px 0;
+  font-size: clamp(22px, 2.6vw, 32px);
+}
+.arcade-launch p:last-child {
+  color: var(--muted);
+  font: bold 13px/1.7 var(--display);
+}
+@media (max-width: 780px) {
+  .arcade-launch {
+    grid-template-columns: 1fr;
+    padding: 22px;
+    gap: 16px;
+    text-align: center;
+    justify-items: center;
+  }
+  .arcade-launch svg { width: 64px; height: auto; }
 }

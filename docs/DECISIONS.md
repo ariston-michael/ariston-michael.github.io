@@ -233,3 +233,9 @@ The owner requested GitHub commit and deployment. Retain normal task/development
 ## 2026-12-29 — Show working projects
 
 Use native, user-started video with a poster and no preload to keep the homepage light. Keep GridIQ at /projects/energy/ to preserve incoming links. Retain FireGuard XR because its individual implementation, repository and simulation are documented. Devpost blocked review of Office.
+
+## 2026-12-29 — Arcade and AirControl loop
+
+The owner requested automatic playback. Keep the 14-second silent clip, pause it offscreen and respect manual pauses and reduced motion. Native controls remain available without JavaScript.
+
+Keep games in a separate static /games/ route linked from a dedicated panel after Contact so the portfolio does not load the game code. Use original graphics and rules inspired by the circular paddle in the supplied recording. No recording or audio is bundled.
