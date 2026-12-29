@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 for (const width of [320, 1440]) {
-  for (const route of ["/", "/card/"]) {
+  for (const route of ["/", "/card/", "/games/"]) {
     test(`window actions work at ${width}px on ${route}`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(route);
@@ -42,7 +42,7 @@ for (const width of [320, 1440]) {
 test("window controls stay out of the no-JavaScript experience", async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
-  for (const route of ["/", "/card/"]) {
+  for (const route of ["/", "/card/", "/games/"]) {
     await page.goto(route);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     await expect(page.getByRole("button", { name: /^Minimize / })).toHaveCount(0);

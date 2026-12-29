@@ -1,3 +1,9 @@
+# Project demos — published 2026-12-29 (America/Toronto)
+
+The owner approved publication. PR #16 integrated the demos into development. [PR #17](https://github.com/ariston-michael/ariston-michael.github.io/pull/17) merged as `dacd91ac5157da409c95da6eb0abfa059b1900ea`. PR validation passed on attempt 3 after a slow dependency install and an intermittent Linux WebKit contact-card focus failure. The focus test also passed ten consecutive times locally on macOS.
+
+[Pages release 52510659459](https://github.com/ariston-michael/ariston-michael.github.io/actions/runs/52510659459) passed with 218 browser checks and one Linux WebKit portrait skip. Live Chrome verified all six routes at 390 and 1440 px, inline AirControl playback, GridIQ screenshot decoding and both demo links. The four new media files, portrait image and video, and vCard matched the local export byte for byte.
+
 # Window controls and visual cleanup — published 2026-12-29 (America/Toronto)
 
 The owner explicitly requested GitHub commit and deployment. The release completed successfully.
@@ -36,7 +42,7 @@ Future publication still requires owner authorization for the reviewed change. W
 
 ## Rollback
 
-Current known-good release: `91ee5193926f1f33197da1770420404ddf1d04dc`, run 52463538937. Previous known-good production: `ad6a2ec7ad667111610717b7de92c54a0dbd5f94`, run 52442451954. Verify eligibility and obtain rollback authorization before rerunning a historical release. No rollback was performed.
+Current known-good release is `dacd91ac5157da409c95da6eb0abfa059b1900ea`, run 52510659459. Previous production was `91ee5193926f1f33197da1770420404ddf1d04dc`, run 52463538937. Verify eligibility and obtain rollback authorization before rerunning a historical release. No rollback was performed.
 
 For an authorized rollback, first verify the intended historical SHA/run, eligibility and retained media. Use **Re-run all jobs** on an eligible successful Approved Pages release so it builds that exact historical source under its original approval context; never reset/force-push main or upload the source root. If no eligible run can be rebuilt, prepare a reviewed revert/fix PR and obtain the required rollback authorization, then use the normal exact-SHA workflow. Verify the live result and record it. Detailed historical instructions follow.
 

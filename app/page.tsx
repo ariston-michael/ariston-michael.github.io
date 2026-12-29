@@ -248,6 +248,25 @@ export default function Home() {
             </div>
           </OSWindow>
         </section>
+        <section id="arcade" aria-labelledby="arcade-title">
+          <OSWindow title="arcade.exe" meta="04 games">
+            <div className="arcade-launch">
+              <svg aria-hidden="true" viewBox="0 0 36 26" width="90" shapeRendering="crispEdges">
+                <path fill="currentColor" d="M5 2h26v3h3v6h2v13h-9v-3h-3v-3H12v3H9v3H0V11h2V5h3z" />
+                <path fill="var(--blue)" d="M7 4h22v3h3v6h2v9h-5v-3h-3v-3H10v3H7v3H2v-9h2V7h3z" />
+                <path fill="currentColor" d="M8 7h3v3h3v3h-3v3H8v-3H5v-3h3zM16 12h4v2h-4zM23 11h4v4h-4zM27 7h4v4h-4z" />
+                <path fill="#bb5433" d="M27 6h4v4h-4z" />
+                <path fill="#52775c" d="M23 10h4v4h-4z" />
+              </svg>
+              <div>
+                <p className="eyebrow">06 / ARISTON ARCADE</p>
+                <h2 id="arcade-title">Still here? Take a little break.</h2>
+                <p>Orbit Break · Snake · Pixel Pairs · Switchboard</p>
+              </div>
+              <a className="button button-primary" href="/games/">Launch Arcade</a>
+            </div>
+          </OSWindow>
+        </section>
       </main>
       <Footer />
     </div>

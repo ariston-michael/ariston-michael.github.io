@@ -1,0 +1,170 @@
+.desktop {
+  width: min(940px, 94%);
+  margin: 0 auto 32px;
+}
+.desktop header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--paper);
+  padding: 16px 0;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.desktop h1 {
+  font: bold clamp(22px, 4vw, 36px) var(--display);
+}
+.desktop a {
+  display: grid;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+}
+.console {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  gap: 24px;
+  padding: 24px;
+}
+.library {
+  padding: 12px 0;
+}
+.choices {
+  display: grid;
+  gap: 12px;
+}
+.console button {
+  color: var(--ink);
+  background: var(--beige);
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px var(--ink);
+  font: bold 16px var(--display);
+  padding: 10px;
+  min-height: 46px;
+}
+.console button:active,
+.choices button[aria-pressed="true"] {
+  background: var(--sage);
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+.choices button {
+  text-align: left;
+}
+.choices span {
+  font-size: 12px;
+  margin-right: 14px;
+}
+.library p {
+  margin-top: 24px;
+  line-height: 1.55;
+}
+.screen {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  background: #10263e;
+  padding: 14px;
+  color: var(--paper);
+  border: 4px solid var(--ink);
+}
+.screen canvas,
+.tiles {
+  width: min(100%, max(280px, 57svh), 460px);
+  height: auto;
+  aspect-ratio: 1;
+  min-width: 0;
+}
+.screen canvas {
+  touch-action: none;
+}
+.status {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  font: bold 14px var(--display);
+  gap: 4px;
+}
+.screen > button {
+  min-width: 155px;
+}
+.screen button:focus-visible {
+  outline-color: white;
+  outline-offset: 2px;
+}
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: 8px;
+}
+.tiles button {
+  font-size: clamp(20px, 5vw, 36px);
+  padding: 0;
+  background: #28435c;
+  color: white;
+  border-color: #66829e;
+}
+.tiles button[data-lit="true"] {
+  background: #ffd699;
+  color: #142d44;
+}
+.tiles button[data-done="true"] {
+  background: #91d7ba;
+}
+@media (max-width: 720px) {
+  .console {
+    display: block;
+    padding: 10px;
+  }
+  .library {
+    padding: 0;
+  }
+  .choices {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+  }
+  .choices button {
+    text-align: center;
+    font-size: clamp(11px, 3vw, 15px);
+    padding: 5px 1px;
+  }
+  .choices span {
+    display: none;
+  }
+  .library p {
+    font-size: 14px;
+    margin: 14px 0;
+  }
+  .screen {
+    padding: 9px;
+  }
+  .status {
+    font-size: 12px;
+  }
+  .desktop header {
+    font-size: 14px;
+    padding: 5px 0;
+  }
+}
+
+.snake {
+  width: min(100%, max(230px, 46svh), 400px);
+  aspect-ratio: 1;
+  touch-action: none;
+  border: 2px solid var(--blue);
+}
+.pad {
+  display: flex;
+  gap: 8px;
+}
+.pad button {
+  min-width: 46px;
+  font-size: 21px;
+  padding: 4px;
+  background: var(--blue);
+}
+.pad button:disabled {
+  opacity: .65;
+  cursor: default;
+}

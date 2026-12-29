@@ -226,4 +226,11 @@ Physical NFC/Contacts import and assistive-technology/toolbar-zoom checks remain
 ## 2026-12-29 — Project demos
 
 - [x] Add an inline AirControl video and GridIQ screenshot with full demo links on the homepage and project pages.
+- [x] Publish the project demos via Pages run 52510659459 and verify playback, links and media on the live site.
 - [ ] Review the Office submission when accessible and revisit Roblox when the next game is released.
+
+## 2026-12-29 — Arcade and demo playback
+
+- [x] Loop AirControl when visible and keep an accessible pause control.
+- [x] Link the arcade panel between Contact and the footer to /games/ with Orbit Break, Pixel Pairs and Switchboard.
+- [x] Add Snake with arrow keys, swipes and on-screen controls.
