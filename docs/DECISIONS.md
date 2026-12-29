@@ -229,3 +229,7 @@ At the owner’s request, replace decorative chrome with shared client window st
 ## 2026-12-29 — Publish the approved window-controls release
 
 The owner requested GitHub commit and deployment. Retain normal task/development/main history, wait for green production PR validation, and dispatch the existing main-only Pages workflow for exact merge SHA `91ee5193926f1f33197da1770420404ddf1d04dc`. Its tree matches reviewed development; release 52463538937 passed all guards/build/browser checks and deployed only static output. Preserve the root URL, HTTPS, Pages configuration and approved contact/media files. Synchronize factual release records through development while keeping the published main SHA fixed.
+
+## 2026-12-29 — Show working projects
+
+Use native, user-started video with a poster and no preload to keep the homepage light. Keep GridIQ at /projects/energy/ to preserve incoming links. Retain FireGuard XR because its individual implementation, repository and simulation are documented. Devpost blocked review of Office.

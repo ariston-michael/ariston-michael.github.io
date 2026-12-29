@@ -14,6 +14,7 @@ export type Project = {
   technologies: readonly string[];
   todo: string;
   repositoryUrl?: string;
+  demo?: { href: string; label: string };
   study?: {
     headline: string;
     overview: string;
@@ -26,12 +27,13 @@ export const projects: readonly Project[] = [
     id: "aircontrol",
     repositoryUrl: "https://github.com/ariston-michael/BearHacks-2026",
     name: "AirControl",
+    demo: { href: "https://youtu.be/0VTlIwGt77s", label: "Full video on YouTube" },
     category: "Human–computer interaction",
     distinction: "BearHacks 2026 · Top 10",
     description:
       "Real-time gesture-based desktop control with six MVP gestures, MediaPipe hand tracking, and user/device calibration.",
     technologies: ["Electron", "MediaPipe", "TensorFlow", "nut-js"],
-    todo: "Live demo and screenshots: TODO verify.",
+    todo: "Independent performance benchmarks remain unverified.",
     study: {
       headline: "A different way to interact.",
       overview:
@@ -54,23 +56,24 @@ export const projects: readonly Project[] = [
         },
       ],
       boundary:
-        "BearHacks 2026 Top 10. Scope and gesture counts are documented in the verified resume; performance benchmarks, screenshots, and live demo still require verification.",
+        "AirControl placed in the top 10 at BearHacks 2026. The team’s video was published under the name AirFlow.",
     },
   },
   {
     id: "energy",
     repositoryUrl: "https://github.com/ariston-michael/Seneca-Energy-Hackathon",
-    name: "Seneca Energy",
+    name: "GridIQ",
+    demo: { href: "https://gridiq-five.vercel.app/", label: "Explore GridIQ" },
     category: "Energy & geospatial",
-    distinction: "Hackathon finalist",
+    distinction: "Seneca Energy Hackathon · Finalist",
     description:
-      "A GIS-based microgrid opportunity-mapping platform ranking facilities by outage risk, solar potential, and facility criticality.",
+      "GridIQ maps critical facilities across Greater Toronto and ranks potential microgrid sites by outage risk, solar potential and facility criticality.",
     technologies: ["Python", "React", "TypeScript", "ArcGIS Online"],
-    todo: "Live demo and screenshots: TODO verify.",
+    todo: "Evaluation metrics remain unverified.",
     study: {
       headline: "Energy decisions, with spatial context.",
       overview:
-        "A hackathon finalist platform combining Python facility-data processing with a React/TypeScript dashboard and ArcGIS Online maps to identify microgrid deployment candidates.",
+        "GridIQ helps planners compare potential microgrid sites. Filter the map by minimum score or coverage, then explore the ten highest-ranked facilities.",
       features: [
         {
           title: "Facility assessment",
@@ -85,11 +88,11 @@ export const projects: readonly Project[] = [
         {
           title: "Risk ranking & mapping",
           description:
-            "Locations are ranked by outage risk, solar potential, and facility criticality, with ArcGIS Online supplying interactive mapping.",
+            "The Seneca Energy project used ArcGIS Online. The live GridIQ dashboard displays facility scores on a Mapbox map.",
         },
       ],
       boundary:
-        "Seneca Energy Hackathon finalist. Ranking factors and stack are verified in the resume; evaluation metrics, screenshots, and live demo are not yet verified.",
+        "GridIQ was a finalist at the Seneca Energy Hackathon. The scores help identify sites to investigate for microgrid deployment.",
     },
   },
   {
@@ -267,7 +270,7 @@ export const achievements = [
   {
     title: "Finalist",
     context: "Seneca Energy Hackathon",
-    project: "Energy assessment platform",
+    project: "GridIQ",
     href: "/projects/energy/",
   },
 ] as const;

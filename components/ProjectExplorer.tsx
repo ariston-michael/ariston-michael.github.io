@@ -1,4 +1,5 @@
 "use client";
+import { ProjectDemo } from "@/components/ProjectDemo";
 import { useState } from "react";
 import { projects } from "@/lib/content";
 import { ProjectVisual } from "./ProjectVisual";
@@ -66,26 +67,30 @@ export function ProjectExplorer() {
             <div className="file-label">
               <span aria-hidden="true">▤</span> {project.id}.project{" "}
             </div>
-            <a
-              className="project-preview"
-              href={`/projects/${project.id}/`}
-              aria-label={`Read ${project.name} case study`}
-            >
-              {project.id === "fireguard" ? (
-                <figure>
-                  <Image
-                    src="/media/projects/fireguard-xr/fireguard-simulation-1120.jpg"
-                    width={1120}
-                    height={640}
-                    alt="FireGuard XR simulation with low-poly trees and orange wind-driven embers"
-                    loading="lazy"
-                  />
-                  <figcaption>OWNER-CREATED SIMULATION CROP</figcaption>
-                </figure>
-              ) : (
-                <ProjectVisual id={project.id} />
-              )}
-            </a>
+            {project.demo ? (
+              <ProjectDemo project={project} />
+            ) : (
+              <a
+                className="project-preview"
+                href={`/projects/${project.id}/`}
+                aria-label={`Read ${project.name} case study`}
+              >
+                {project.id === "fireguard" ? (
+                  <figure>
+                    <Image
+                      src="/media/projects/fireguard-xr/fireguard-simulation-1120.jpg"
+                      width={1120}
+                      height={640}
+                      alt="FireGuard XR simulation with low-poly trees and orange wind-driven embers"
+                      loading="lazy"
+                    />
+                    <figcaption>OWNER-CREATED SIMULATION CROP</figcaption>
+                  </figure>
+                ) : (
+                  <ProjectVisual id={project.id} />
+                )}
+              </a>
+            )}
             <div className="project-body">
               <p className="project-distinction">{project.distinction}</p>
               <h3 id={`title-${project.id}`}>
@@ -101,7 +106,7 @@ export function ProjectExplorer() {
                 ))}
               </ul>
               <div className="project-actions">
-                <a href={`/projects/${project.id}/`}>
+                <a href={`/projects/${project.id}/`} aria-label={`Open case study for ${project.name}`}>
                   Open case study
                 </a>
                 {project.repositoryUrl ? (
