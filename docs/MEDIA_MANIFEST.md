@@ -41,3 +41,14 @@ First published derivative, replaced on 2026-12-28 by the files below: `public/i
 | `media/ariston-portrait.mp4` | Motion generated from the same portrait; 5 s loop, H.264, no audio track | 640×640 / 262,980 bytes | `10ec35fe371c8719b6802a9d00d854de00350df22a4f2a1d99c30038310024f2` |
 
 Both files are AI-edited with Higgsfield from the owner's own photo at the owner's request, so the no-crop and no-facial-edit statement above covers only the replaced file. Neither contains EXIF or location metadata. The square card frame and alt text are unchanged. Replace both files together; see `CARD_INTEGRATION.md`.
+
+## Project demos — 2026-12-29
+
+- The owner selected [BearHacks 2026 AirFlow](https://youtu.be/0VTlIwGt77s), uploaded by Nathan Serrano, for AirControl. The silent preview joins 1.3–5.3s and 32–42.2s from the video-only stream. The poster shows both hands and laptop. The full source stays outside the site.
+- [GridIQ](https://gridiq-five.vercel.app/) captured at 1280×720 in Chrome with map credits intact. The portfolio displays the entire frame and repeats the credits below.
+
+SHA-256 under public/media/projects
+- `aircontrol/gestures.mp4` — `6a878b01249d8f1b642ccb0f8b5ae1c81e1ed4c4b9cb255f6a9c7424a0a191f9`
+- `aircontrol/gestures.webm` — `89d05a37a3b6c41a4ea5490c23089b4dc10f0d733bfcf37c41dd7a3c3a2d724b`
+- `aircontrol/poster.jpg` — `fc6ba4ac904d82686e0f5157f1382d2d1ff3612d1660b7f34ae9c73b55dbf47b`
+- `gridiq/dashboard.webp` — `b61219f7f6e9bf0901cba9dc913903018187f559508711daf1394ed4480885b7`

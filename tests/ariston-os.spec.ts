@@ -135,7 +135,7 @@ test("project explorer filters with keyboard and opens case studies", async ({
   await expect(page.locator(".project-file")).toHaveCount(2);
   await expect(page.getByRole("status")).toHaveText("2 projects");
   await expect(page.locator(".project-file h3")).toHaveText([
-    "Seneca Energy",
+    "GridIQ",
     "FireGuard XR",
   ]);
   await page.getByRole("button", { name: "Interactive", exact: true }).click();
@@ -145,7 +145,7 @@ test("project explorer filters with keyboard and opens case studies", async ({
   ]);
   await page.getByRole("button", { name: "All projects", exact: true }).click();
   await expect(page.locator(".project-file")).toHaveCount(4);
-  await page.getByRole("link", { name: "Read AirControl case study" }).click();
+  await page.getByRole("link", { name: "Open case study for AirControl" }).click();
   await expect(page).toHaveURL(/\/projects\/aircontrol\/$/);
   await page.getByRole("link", { name: "All projects" }).click();
   await expect(page).toHaveURL(/\/#projects$/);
@@ -232,10 +232,10 @@ test("static content, contact routes and filters fallback work without JavaScrip
   await page.goto(`${test.info().project.use.baseURL}/`);
   await expect(page.locator(".project-file")).toHaveCount(4);
   await page
-    .getByRole("link", { name: "Read Seneca Energy case study" })
+    .getByRole("link", { name: "Open case study for GridIQ" })
     .click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "Seneca Energy",
+    "GridIQ",
   );
   await page.goto(`${test.info().project.use.baseURL}/card/`);
   await expect(page.getByRole("link", { name: /^Save Contact/ })).toBeVisible();
@@ -306,4 +306,23 @@ test("touch card navigation works on a phone", async ({ browser }) => {
   await expect(page).toHaveURL(/\/card\/$/);
   await noOverflow(page);
   await context.close();
+});
+
+test("project demos play inline and link to the full projects", async ({ page }) => {
+  for (const path of ["/", "/projects/aircontrol/"]) {
+    await page.goto(path);
+    const clip = page.locator(".project-demo video");
+    await expect(clip).toHaveAttribute("controls", "");
+    await expect(page.getByRole("link", { name: "Full video on YouTube" })).toHaveAttribute("href", "https://youtu.be/0VTlIwGt77s");
+    await clip.scrollIntoViewIfNeeded();
+    await clip.evaluate((video: HTMLVideoElement) => video.play());
+    await expect.poll(() => clip.evaluate((video: HTMLVideoElement) => video.currentTime)).toBeGreaterThan(0);
+  }
+  for (const path of ["/", "/projects/energy/"]) {
+    await page.goto(path);
+    const dashboard = page.getByRole("img", { name: /Open GridIQ/ });
+    await dashboard.scrollIntoViewIfNeeded();
+    await dashboard.evaluate((img: HTMLImageElement) => img.decode());
+    await expect(page.getByRole("link", { name: "Explore GridIQ" })).toHaveAttribute("href", "https://gridiq-five.vercel.app/");
+  }
 });

@@ -1,3 +1,4 @@
+import { ProjectDemo } from "@/components/ProjectDemo";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -62,7 +63,7 @@ export default async function ProjectPage({ params }: Props) {
           <p className="study-headline">{project.study.headline}</p>
           <p className="project-distinction">{project.distinction}</p>
         </div>
-        <ProjectVisual id={project.id} />
+        {project.demo ? <ProjectDemo project={project} /> : <ProjectVisual id={project.id} />}
         <section className="study-overview" aria-labelledby="overview-title">
           <div>
             <p className="eyebrow">01 / OVERVIEW</p>
@@ -104,10 +105,10 @@ export default async function ProjectPage({ params }: Props) {
           <div>
             <h2 id="status-title">Scope & evidence.</h2>
             <p>{project.study.boundary}</p>
-            <p>
+            {!project.demo && <p>
               {project.id === "fireguard" ? <>An owner-approved simulation crop is available in the <Link href="/#projects" prefetch={false}>project explorer</Link>. The wider screenshots and recording are withheld while third-party imagery rights are unresolved.</> : "Live demos and screenshots are not yet available."}{" "}
               The artwork above is an original concept illustration.
-            </p>
+            </p>}
             <div className="study-resources">
               {project.repositoryUrl && (
                 <a

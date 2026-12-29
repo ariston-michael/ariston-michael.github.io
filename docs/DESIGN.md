@@ -23,4 +23,4 @@ Persistent document navigation, welcome window, desk-buddy/about panel, pinned i
 
 44px minimum primary targets, 48–52px card buttons, visible focus, skip link, landmarks, logical headings, adequate contrast and wrap-safe layouts. Desktop columns collapse on tablets/phones; the project grid becomes one column on narrow phones. Browser tests cover 320–2560px and short screens. Motion is limited to hover press feedback and native smooth anchor scrolling; reduced motion removes both. Content and links work without JavaScript.
 
-Media remains constrained by `MEDIA_MANIFEST.md`: only the approved FireGuard simulation crop is used; other artwork is explicitly labeled original concept art. Physical devices, screen readers and final owner visual approval remain review tasks.
+Media remains constrained by `MEDIA_MANIFEST.md`: AirControl uses a silent video with native controls, GridIQ a credited dashboard screenshot and FireGuard the approved simulation crop. Concept art is labeled. Physical devices, screen readers and final owner visual approval remain review tasks.

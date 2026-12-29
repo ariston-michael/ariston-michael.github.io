@@ -81,4 +81,9 @@ Use this external viewer for all Resume CTAs, opening a new tab with `rel="noope
 
 ## Still missing
 
-Verified live demos, project screenshots and optional portrait; Chicken Shooter public/cooperative details; deeper role/project attribution or benchmark evidence beyond what the owner and resume actually state. Do not infer them from project names or stacks.
+Additional project recordings beyond those documented below; Chicken Shooter public/cooperative details; deeper role/project attribution or benchmark evidence beyond what the owner and resume actually state. Do not infer them from project names or stacks.
+
+## Project evidence reviewed 2026-12-29
+
+- The owner supplied [the BearHacks demo](https://youtu.be/0VTlIwGt77s) for AirControl. Its YouTube title uses AirFlow. Keep the resume and GitHub name AirControl.
+- The [Seneca Energy README](https://github.com/ariston-michael/Seneca-Energy-Hackathon) links [GridIQ](https://gridiq-five.vercel.app/). The live dashboard displays Greater Toronto facilities, coverage and score filters, a ranked shortlist and Mapbox/OpenStreetMap credits. Retain the original hackathon distinction and ArcGIS project history.
