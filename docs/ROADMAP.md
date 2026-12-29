@@ -221,5 +221,9 @@ Physical NFC/Contacts import and assistive-technology/toolbar-zoom checks remain
 
 - [x] Add working minimize, maximize, Escape restore, close and reopen controls to all workspace panels and the standalone contact card.
 - [x] Share a computer brand icon and remove decorative link arrows and the blue background window on the card.
-- Validation results are recorded in VALIDATION.md. The owner authorized commit and deployment on 2026-12-29; release validation is in progress.
+- [x] Publish exact main `91ee5193926f1f33197da1770420404ddf1d04dc` via approved release 52463538937 after successful PR validation; verify live panel actions, responsive layouts and contact/media checksums. Results are recorded in VALIDATION.md.
 
+## 2026-12-29 — Project demos
+
+- [x] Add an inline AirControl video and GridIQ screenshot with full demo links on the homepage and project pages.
+- [ ] Review the Office submission when accessible and revisit Roblox when the next game is released.

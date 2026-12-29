@@ -1,3 +1,13 @@
+# Window controls and visual cleanup — published 2026-12-29 (America/Toronto)
+
+The owner explicitly requested GitHub commit and deployment. The release completed successfully.
+
+- Production SHA: `91ee5193926f1f33197da1770420404ddf1d04dc`, normal merge of [PR #15](https://github.com/ariston-michael/ariston-michael.github.io/pull/15). Its tree matches reviewed development `70c6fa61168ce9dad132579c5d298d25bff5e849`: `67820d5f07a6a3cf5a4783351e5c032f829a70f2`.
+- [PR #14](https://github.com/ariston-michael/ariston-michael.github.io/pull/14) integrated the functional panel controls and visual cleanup into development. Final [production PR validation 52462902855](https://github.com/ariston-michael/ariston-michael.github.io/actions/runs/52462902855) passed after synchronizing the keyboard test with portrait-control readiness; all focus assertions remain.
+- [Approved Pages release 52463538937](https://github.com/ariston-michael/ariston-michael.github.io/actions/runs/52463538937) passed exact-SHA/Pages checks, clean install, audit (zero vulnerabilities), lint/types, nine release guards, default production build, portrait-required six-route/63-file export, and **215 browser tests / 1 expected Linux WebKit H.264 skip**. Only `out/` was packaged; deployment succeeded in 13 seconds.
+- Live Chrome verification exercised every panel at 390/1440px: minimize, maximize, Escape restore, close and keyboard reopening. Link arrows are absent, the computer icon is present, and the card's extra blue background window is gone. No horizontal overflow or page errors; all six content routes/static resources work and public vCard/photo/clip checksums match the approved local files.
+- Root URL, HTTPS, Pages settings, dependencies, approved media and canonical vCard remain unchanged. Physical phone/NFC, native Contacts import and screen-reader checks remain manual follow-ups.
+
 # Moving portrait and copy update — published 2026-12-28 (America/Toronto)
 
 The owner asked for this website update on 2026-12-28. The release completed successfully.
@@ -26,7 +36,7 @@ Future publication still requires owner authorization for the reviewed change. W
 
 ## Rollback
 
-Current known-good release: `ad6a2ec7ad667111610717b7de92c54a0dbd5f94`, run 52442451954. Previous known-good production: `7951ddd4d4ba929ec6fd0e8fe58f417bb28fed65`, run 45914031719. That run is from 2026-11-26, past GitHub's 30-day re-run limit, so returning to it needs a reviewed revert PR. No rollback was performed.
+Current known-good release: `91ee5193926f1f33197da1770420404ddf1d04dc`, run 52463538937. Previous known-good production: `ad6a2ec7ad667111610717b7de92c54a0dbd5f94`, run 52442451954. Verify eligibility and obtain rollback authorization before rerunning a historical release. No rollback was performed.
 
 For an authorized rollback, first verify the intended historical SHA/run, eligibility and retained media. Use **Re-run all jobs** on an eligible successful Approved Pages release so it builds that exact historical source under its original approval context; never reset/force-push main or upload the source root. If no eligible run can be rebuilt, prepare a reviewed revert/fix PR and obtain the required rollback authorization, then use the normal exact-SHA workflow. Verify the live result and record it. Detailed historical instructions follow.
 

@@ -1438,3 +1438,43 @@ div[id] {
 @media (max-width: 480px) { .window-meta { display: none; } .window-bar { gap: 4px; padding-inline: 6px; } }
 .welcome-sidebar > [data-window-state="minimized"],
 .welcome-sidebar > [data-window-state="closed"] { align-self: stretch; }
+
+.project-demo {
+  background: var(--os-desktop);
+  color: var(--os-paper);
+}
+.project-demo > a,
+.project-demo video,
+.project-demo img {
+  display: block;
+  width: 100%;
+}
+.project-demo video,
+.project-demo img {
+  aspect-ratio: 16 / 9;
+  height: auto;
+}
+.project-demo figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  padding: 4px 14px;
+  font: 11px/1.5 var(--os-display);
+}
+.project-demo figcaption a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 45px;
+  font: bold 13px var(--os-body);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.project-demo :focus-visible {
+  outline: 3px solid var(--os-paper);
+  outline-offset: -3px;
+}
+.case-study > .project-demo {
+  margin-bottom: 32px;
+}

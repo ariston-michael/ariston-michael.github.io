@@ -18,7 +18,7 @@ PDF annotations supplied these links, each confirmed public by repository metada
 
 ## Still pending
 
-- TODO: Verified live demos and actual screenshots for AirControl and Seneca Energy. FireGuard XR now has owner-recording stills/excerpt pending rights review (see MEDIA_MANIFEST.md). Original concept illustrations remain explicitly labeled.
+- AirControl and GridIQ previews added 2026-12-29. FireGuard XR now has owner-recording stills/excerpt pending rights review (see MEDIA_MANIFEST.md). Original concept illustrations remain explicitly labeled.
 - TODO: Devpost submission links/prizes. The owner-supplied profile returned HTTP 403 to automated fetches and is linked unverified.
 - TODO: Owner-approved hackathon event photos.
 - TODO: Chicken Shooter gameplay recording (none found in the workspace on 2026-11-14), public game/repository URL and cooperative-mode status; keep previous owner facts and do not attribute this project to the reviewed PDF.
@@ -73,3 +73,7 @@ Ariston OS and the approved portrait are live at the original HTTPS root, `/card
 ## Resume title mismatch — open, 2026-12-28
 
 The site says Software Engineering Intern for Spindle Strategy, as confirmed by the owner. The linked resume PDF, checked 2026-12-28, still says Software Developer Intern. Update the PDF in Drive so the two match.
+
+## 2026-12-29 — Project media update
+
+AirControl and GridIQ now have genuine previews. Review https://devpost.com/software/office when accessible before changing the lineup. Await release details for the next Roblox game.
