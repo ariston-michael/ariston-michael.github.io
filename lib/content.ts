@@ -234,11 +234,11 @@ export type Experience = {
 export const experience: readonly Experience[] = [
   {
     organization: "Spindle Strategy",
-    role: "Software Developer Intern",
+    role: "Software Engineering Intern",
     date: "Apr – Aug 2026",
     location: "Toronto, ON",
     details: [
-      "Built a strategic planning web application on Google Cloud Platform, using Google Apps Script and JavaScript to automate a manual consulting process. The resume reports approximately 20× lower processing time and cost, with report generation reduced from months to weeks.",
+      "Built a strategic planning web application on Google Cloud Platform, using Google Apps Script and JavaScript to automate a manual consulting process. Cut processing time and cost by roughly 20×, taking report generation from months to weeks.",
       "Created a three-report internal review workflow and refined Vertex AI outputs using historical reports, reviewer feedback, and prompt improvements. Redesigned the interface for clients and internal reviewers.",
     ],
     technologies: [

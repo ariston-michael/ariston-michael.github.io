@@ -12,6 +12,9 @@ export const vCardFileName = "ariston-michael.vcf";
 /** Owner-supplied portrait slot, relative to public/. See docs/CARD_INTEGRATION.md. */
 export const portraitPublicPath = "/images/ariston-profile.webp";
 
+/** Optional silent loop shown over the portrait; its first frame matches the photo. */
+export const livePortraitPublicPath = "/media/ariston-portrait.mp4";
+
 export const cardProfile = {
   givenName: "Ariston",
   familyName: "Michael",

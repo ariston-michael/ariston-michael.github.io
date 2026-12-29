@@ -3,6 +3,7 @@ import { join } from "node:path";
 import {
   cardLinks,
   cardProfile,
+  livePortraitPublicPath,
   portraitPublicPath,
   vCardFileName,
   vCardPath,
@@ -14,14 +15,15 @@ import {
   PixelSparkle,
   type IconName,
 } from "./PixelArt";
+import { LivePortrait } from "./LivePortrait";
 import styles from "./card.module.css";
 
 /**
  * Build-time check: render the owner portrait only when the file is present,
  * so the static export never ships a broken image request.
  */
-function hasPortrait() {
-  return existsSync(join(process.cwd(), "public", portraitPublicPath));
+function hasPublicFile(path: string) {
+  return existsSync(join(process.cwd(), "public", path));
 }
 
 /** Let long addresses wrap after "@" instead of mid-word on 320px screens. */
@@ -45,10 +47,15 @@ type AristonCardProps = {
 export function AristonCard({ portraitSrc }: AristonCardProps = {}) {
   const portrait =
     portraitSrc === undefined
-      ? hasPortrait()
+      ? hasPublicFile(portraitPublicPath)
         ? portraitPublicPath
         : null
       : portraitSrc;
+  // The clip matches the default photo only, never an overridden one.
+  const livePortrait =
+    portrait === portraitPublicPath && hasPublicFile(livePortraitPublicPath)
+      ? livePortraitPublicPath
+      : null;
   const p = cardProfile;
 
   return (
@@ -113,6 +120,7 @@ export function AristonCard({ portraitSrc }: AristonCardProps = {}) {
                   <PixelAvatar className={styles.avatar} />
                 </div>
               )}
+              {livePortrait && <LivePortrait src={livePortrait} />}
             </div>
 
             {!portrait && (
