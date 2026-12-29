@@ -609,3 +609,15 @@ Independent post-deployment Chrome smoke check `/private/tmp/ariston-os-live.cjs
 The prior local 130-test pass and Lighthouse results above remain valid for the same application source. The source high-resolution PNG is unchanged and uncommitted; only the 29,492-byte WebP is published. Fresh pre-release external checks verified GitHub/resume reachability and the actual signed-out correct-name Drive viewer; LinkedIn blocked automated access with 999 without any bypass. Physical NFC scan, actual native iOS/Android address-book import, real-device safe areas, screen-reader/toolbar-zoom review and normal-browser LinkedIn confirmation remain manual checks, not claimed as completed.
 
 Deployment/rollback and physical NFC instructions are current in RELEASE.md. Post-release documentation is synchronized through development; the published SHA remains the exact verified production commit above.
+
+## 2026-12-28 — Moving portrait and copy update: published
+
+**Local, macOS, clean install:** npm audit (zero vulnerabilities), lint, types, release guards, default Turbopack build and export verification (six routes/62 files, also with `REQUIRE_PORTRAIT=1`) pass. **201/201 Playwright checks passed**, 67 each in Chromium, Firefox and WebKit, with no skips.
+
+**Firefox now runs on this Mac.** The `Could not find profile folder` launch failure recorded above is avoided by setting `CFFIXED_USER_HOME` to a throwaway folder that contains `Library/Application Support`, `Library/Caches` and `Library/Preferences`. Changing `TMPDIR` or only `HOME` does not help.
+
+**Hosted:** PR #11 run 52441109793, PR #12 run 52441807021 and release run 52442451954 each passed 200 checks with 1 skip: portrait playback in WebKit on Linux, which has no reliable H.264 support. Development-push run 52441785496 was cancelled in favor of the PR run on the same commit and is not counted.
+
+**Live site, in Chromium, Firefox and WebKit on macOS:** the portrait plays and pauses at 390px, only the photo shows under reduced motion, the corrected copy is present, and no console errors or error responses occurred. Over HTTP: all six canonical pages with their scripts and styles, robots, sitemap, social image, custom 404, contact file without a phone number, approved photo and clip checksums, and partial requests for the clip. The resume link opens signed out.
+
+Not tested: physical phones, NFC scanning, native contact import, screen readers and Lighthouse.
