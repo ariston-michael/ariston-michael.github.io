@@ -248,6 +248,10 @@ test.describe("Ariston OS contact card", () => {
     await openCard(page, 390);
     await page.keyboard.press(tab);
     await expect(page.locator(".skip-link")).toBeFocused();
+    for (const action of ["Minimize", "Maximize", "Close"]) {
+      await page.keyboard.press(tab);
+      await expect(page.getByRole("button", { name: `${action} contact.card`, exact: true })).toBeFocused();
+    }
     const toggle = page.getByRole("button", { name: /moving portrait/ });
     if ((await toggle.count()) > 0) {
       await page.keyboard.press(tab);

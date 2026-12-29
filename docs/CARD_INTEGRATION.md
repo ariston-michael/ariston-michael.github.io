@@ -5,7 +5,7 @@ The selected implementation is Claude’s dedicated `components/card` window at 
 ## Source and layout
 
 - `app/card/page.tsx`: server-rendered route, canonical/Open Graph/Twitter metadata, telephone auto-detection disabled, navy theme color `#20364e`, safe-area viewport.
-- `components/card/AristonCard.tsx`: independent desktop/window, one focusable `main#main`, owner-approved portrait (with an accessible placeholder fallback), five tap-friendly actions and education details. No portfolio navigation. The only custom client JavaScript is the optional live portrait.
+- `components/card/AristonCard.tsx`: independent desktop/window, one focusable `main#main`, owner-approved portrait (with an accessible placeholder fallback), five tap-friendly actions and education details. No portfolio navigation. Client JavaScript supports the optional live portrait and shared minimize/maximize/close/reopen controls.
 - `components/card/LivePortrait.tsx`: optional silent loop over the photo, with a pause/play button. Not rendered under reduced motion, without JavaScript, or when `public/media/ariston-portrait.mp4` is absent at build time.
 - `components/card/PixelArt.tsx`: original pixel renderer, avatar and icons. The placeholder is generic art, not a likeness; a visible label accompanies its accessible name.
 - `components/card/card.module.css`: scoped card layout, 60–64px actions, focus/forced-color/reduced-motion handling. No perpetual sparkle/blink or boot animation.
@@ -37,3 +37,7 @@ The superseded `public/ariston-michael.vcf`, its Git line-ending attribute and u
 ## Verification
 
 Run locked install, lint, strict types, default production build, `check:export`, release guards and the combined Playwright suite against `out/`. It retains both agents’ useful coverage: 320–2560px, short phone layouts, approved destinations, actual skip focus/keyboard order, no-JavaScript, reduced motion, WCAG scans, portrait fallback, metadata, vCard contents and downloads across available engines. See `VALIDATION.md` for executed results and Lighthouse measurements; no merge or deployment is implied.
+
+## Window controls (2026-12-29)
+
+The card uses the shared `WindowFrame` and `WindowControls`, preserving its standalone `main#main` and static vCard. Minimize hides content, maximize fills the viewport, Escape restores and close leaves a Reopen contact.card button. Controls are hidden without JavaScript. A shared computer mark replaces the old brand mark; link arrows and the decorative blue ghost window are removed.

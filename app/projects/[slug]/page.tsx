@@ -115,7 +115,7 @@ export default async function ProjectPage({ params }: Props) {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Source on GitHub <span aria-hidden="true">↗</span>
+                  Source on GitHub
                 </a>
               )}
               <ResumeLink />
@@ -130,7 +130,7 @@ export default async function ProjectPage({ params }: Props) {
               key={item.id}
               href={`/projects/${item.id}/`}
             >
-              {item.name} <span aria-hidden="true">↗</span>
+              {item.name}
             </a>
           ))}
         </nav>

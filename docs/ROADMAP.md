@@ -216,3 +216,10 @@ Physical NFC/Contacts import and assistive-technology/toolbar-zoom checks remain
 - [x] Clear all npm audit findings with lockfile-only updates.
 - [x] Publish exact main SHA `ad6a2ec7ad667111610717b7de92c54a0dbd5f94` via run 52442451954 and verify the live site in three engines.
 - [ ] Update the linked resume PDF to match the site; see CONTENT_TODOS.md.
+
+## 2026-12-29 — Window controls and visual cleanup
+
+- [x] Add working minimize, maximize, Escape restore, close and reopen controls to all workspace panels and the standalone contact card.
+- [x] Share a computer brand icon and remove decorative link arrows and the blue background window on the card.
+- Validation results are recorded in VALIDATION.md. The owner authorized commit and deployment on 2026-12-29; release validation is in progress.
+

@@ -1,3 +1,4 @@
+import { BrandIcon } from "./BrandIcon";
 export function SiteHeader({ home = true }: { home?: boolean }) {
   const prefix = home ? "" : "/";
   return (
@@ -8,7 +9,7 @@ export function SiteHeader({ home = true }: { home?: boolean }) {
         aria-label="Ariston OS — homepage"
       >
         <span className="brand-icon" aria-hidden="true">
-          a<span>o</span>
+          <BrandIcon />
         </span>
         <span>
           Ariston OS<span className="brand-caption">PERSONAL WORKSPACE</span>
@@ -23,7 +24,7 @@ export function SiteHeader({ home = true }: { home?: boolean }) {
           ))}
           <li>
             <a className="nav-card" href="/card/">
-              Contact card <span aria-hidden="true">↗</span>
+              Contact card
             </a>
           </li>
         </ul>

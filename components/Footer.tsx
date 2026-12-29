@@ -6,8 +6,8 @@ export function Footer({ home = true }: { home?: boolean }) {
         Michael.
       </p>
       <div>
-        <a href="/card/">Digital contact card ↗</a>
-        <a href={home ? "#top" : "/#top"}>Back to top ↑</a>
+        <a href="/card/">Digital contact card</a>
+        <a href={home ? "#top" : "/#top"}>Back to top</a>
       </div>
     </footer>
   );
