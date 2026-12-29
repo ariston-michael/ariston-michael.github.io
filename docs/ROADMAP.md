@@ -226,4 +226,5 @@ Physical NFC/Contacts import and assistive-technology/toolbar-zoom checks remain
 ## 2026-12-29 — Project demos
 
 - [x] Add an inline AirControl video and GridIQ screenshot with full demo links on the homepage and project pages.
+- [x] Publish the project demos via Pages run 52510659459 and verify playback, links and media on the live site.
 - [ ] Review the Office submission when accessible and revisit Roblox when the next game is released.
