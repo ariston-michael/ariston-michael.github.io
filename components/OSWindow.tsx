@@ -1,6 +1,7 @@
+import { WindowFrame, WindowControls } from "./WindowFrame";
 import type { ReactNode } from "react";
 
-/** Window chrome is decorative; only real actions are rendered as controls. */
+/** Shared title bar with working window actions. */
 export function WindowBar({ title, meta }: { title: string; meta?: string }) {
   return (
     <div className="window-bar">
@@ -9,9 +10,7 @@ export function WindowBar({ title, meta }: { title: string; meta?: string }) {
       </span>
       <span>{title}</span>
       <span className="window-meta">{meta}</span>
-      <span className="window-chrome" aria-hidden="true">
-        ━ □
-      </span>
+      <WindowControls />
     </div>
   );
 }
@@ -27,9 +26,8 @@ export function OSWindow({
   className?: string;
 }) {
   return (
-    <div className={`os-window ${className}`}>
-      <WindowBar title={title} meta={meta} />
+    <WindowFrame title={title} className={`os-window ${className}`} bar={<WindowBar title={title} meta={meta} />}>
       {children}
-    </div>
+    </WindowFrame>
   );
 }

@@ -10,11 +10,12 @@ import {
 } from "@/lib/card";
 import {
   PixelAvatar,
-  PixelBrand,
   PixelIcon,
   PixelSparkle,
   type IconName,
 } from "./PixelArt";
+import { BrandIcon } from "../BrandIcon";
+import { WindowFrame, WindowControls } from "../WindowFrame";
 import { LivePortrait } from "./LivePortrait";
 import styles from "./card.module.css";
 
@@ -67,25 +68,23 @@ export function AristonCard({ portraitSrc }: AristonCardProps = {}) {
         <PixelSparkle className={`${styles.sparkle} ${styles.s4}`} />
         <PixelIcon name="cloud" className={`${styles.cloud} ${styles.c1}`} />
         <PixelIcon name="cloud" className={`${styles.cloud} ${styles.c2}`} />
-        <div className={styles.ghostWindow} />
       </div>
 
-      <main
+      <WindowFrame
+        as="main"
+        title="contact.card"
         id="main"
         className={styles.window}
-        aria-labelledby="card-name"
-        tabIndex={-1}
-      >
+        labelledBy="card-name"
+        bar={
         <header className={styles.titlebar}>
-          <PixelBrand className={styles.brand} />
+          <BrandIcon className={styles.brand} />
           <p className={styles.os}>Ariston&nbsp;OS</p>
           <span className={styles.stripes} aria-hidden="true" />
-          <span className={styles.controls} aria-hidden="true">
-            <i />
-            <i />
-            <i />
-          </span>
+          <WindowControls />
         </header>
+        }
+      >
         <div className={styles.menubar} aria-hidden="true">
           <span>~/contact.card</span>
           <span className={styles.online}>
@@ -163,7 +162,6 @@ export function AristonCard({ portraitSrc }: AristonCardProps = {}) {
                           : link.detail}
                       </span>
                     </span>
-                    <PixelIcon name="arrow" className={styles.arrow} />
                     {link.external ? (
                       <span className={styles.srOnly}>
                         {" "}
@@ -188,7 +186,6 @@ export function AristonCard({ portraitSrc }: AristonCardProps = {}) {
                   Add to iPhone or Android contacts
                 </span>
               </span>
-              <PixelIcon name="arrow" className={styles.arrow} />
             </a>
           </nav>
           <ul className={styles.facts} aria-label="Education">
@@ -211,7 +208,7 @@ export function AristonCard({ portraitSrc }: AristonCardProps = {}) {
             ready<b className={styles.cursor}>_</b>
           </span>
         </footer>
-      </main>
+      </WindowFrame>
     </div>
   );
 }

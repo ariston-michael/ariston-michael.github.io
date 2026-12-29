@@ -54,7 +54,7 @@ export default function Home() {
               </p>
               <div className="hero-actions">
                 <a className="button button-primary" href="#projects">
-                  Explore my work <span aria-hidden="true">↓</span>
+                  Explore my work
                 </a>
                 <ResumeLink />
               </div>
@@ -80,7 +80,7 @@ export default function Home() {
                   and the space between.
                 </p>
                 <a href="#about">
-                  A bit about me <span aria-hidden="true">↘</span>
+                  A bit about me
                 </a>
               </div>
             </OSWindow>
@@ -94,7 +94,7 @@ export default function Home() {
                 </h2>
                 <p>Seeking software engineering internships for Summer 2027.</p>
                 <a href={`mailto:${email}`}>
-                  Get in touch <span aria-hidden="true">↗</span>
+                  Get in touch
                 </a>
               </div>
             </OSWindow>
@@ -202,7 +202,6 @@ export default function Home() {
                       <strong>{item.context}</strong>
                       <p>{item.project}</p>
                     </div>
-                    <span aria-hidden="true">↗</span>
                   </a>
                 ))}
               </div>
@@ -225,21 +224,21 @@ export default function Home() {
                   I’d love to hear from you.
                 </p>
                 <a className="email-address" href={`mailto:${email}`}>
-                  {email} <span aria-hidden="true">↗</span>
+                  {email}
                 </a>
               </div>
               <div className="contact-links">
                 <a className="button button-primary" href={`mailto:${email}`}>
-                  Send an email <span aria-hidden="true">↗</span>
+                  Send an email
                 </a>
                 <a className="button" href={linkedInUrl}>
-                  LinkedIn <span aria-hidden="true">↗</span>
+                  LinkedIn
                 </a>
                 <a className="button" href={githubUrl}>
-                  GitHub <span aria-hidden="true">↗</span>
+                  GitHub
                 </a>
                 <a className="button" href="/card/">
-                  Open contact card <span aria-hidden="true">↗</span>
+                  Open contact card
                 </a>
               </div>
             </div>

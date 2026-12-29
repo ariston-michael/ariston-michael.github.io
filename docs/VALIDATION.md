@@ -609,3 +609,17 @@ Independent post-deployment Chrome smoke check `/private/tmp/ariston-os-live.cjs
 The prior local 130-test pass and Lighthouse results above remain valid for the same application source. The source high-resolution PNG is unchanged and uncommitted; only the 29,492-byte WebP is published. Fresh pre-release external checks verified GitHub/resume reachability and the actual signed-out correct-name Drive viewer; LinkedIn blocked automated access with 999 without any bypass. Physical NFC scan, actual native iOS/Android address-book import, real-device safe areas, screen-reader/toolbar-zoom review and normal-browser LinkedIn confirmation remain manual checks, not claimed as completed.
 
 Deployment/rollback and physical NFC instructions are current in RELEASE.md. Post-release documentation is synchronized through development; the published SHA remains the exact verified production commit above.
+
+## 2026-12-29 — Functional window controls and visual cleanup
+
+Local branch `fix/portfolio-copy`; existing untracked `assests/` left untouched. Removed decorative link arrows, shared an original computer brand mark, added minimize/maximize/close/reopen to every workspace panel and the standalone card, and removed the card's blue ghost-window decoration. Static vCard endpoint and approved contact/media files are unchanged.
+
+- Lint, strict typecheck, `npm run build -- --webpack`, six-route/73-file export verification and all nine release-policy tests passed.
+- Default `npm run build` (Turbopack) stalled without a result and was interrupted; it is not claimed as passing.
+- Initial interaction regressions caught focus landing on hidden chrome and minimized panels growing in flex/grid layouts. Both were repaired in the application. The focused final Chrome/WebKit action suite passed 10/10, covering every panel at 320/1440px, Escape restore, close/reopen keyboard focus and no-JavaScript controls.
+- The attempted three-engine run encountered Firefox launch failures (`Could not find profile folder`) before application assertions; changing the temporary directory did not resolve it. Firefox validation remains pending on a working host.
+- Desktop home/card screenshots were visually inspected outside Git (`/tmp/ariston-workspace.png`, `/tmp/ariston-card.png`). Responsive, keyboard, no-JavaScript, reduced-motion, vCard and automated WCAG coverage are included in the browser suite; physical-device/screen-reader checks were not performed.
+
+No merge, push, deployment or Pages configuration change was made.
+
+Final completed regression run: `PLAYWRIGHT_CHANNEL=chrome npm test -- --project=chromium --project=webkit` — **144/144 passed (1.0m)** against the final webpack static export, zero retries/skips. Includes thirteen viewport widths, short screens, all four case studies, card first-screen layout, live portrait pause/fallback, downloads, navigation/filtering, keyboard order, WCAG scans and the new panel-action regressions.
