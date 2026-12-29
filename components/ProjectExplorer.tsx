@@ -111,9 +111,7 @@ export function ProjectExplorer() {
                   >
                     Source ↗
                   </a>
-                ) : (
-                  <span>Public link pending</span>
-                )}
+                ) : null}
               </div>
             </div>
           </article>
