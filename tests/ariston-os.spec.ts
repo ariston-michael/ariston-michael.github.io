@@ -312,11 +312,17 @@ test("project demos play inline and link to the full projects", async ({ page })
   for (const path of ["/", "/projects/aircontrol/"]) {
     await page.goto(path);
     const clip = page.locator(".project-demo video");
-    await expect(clip).toHaveAttribute("controls", "");
+    await expect(clip).toHaveJSProperty("loop", true);
+    await expect(clip).toHaveJSProperty("muted", true);
     await expect(page.getByRole("link", { name: "Full video on YouTube" })).toHaveAttribute("href", "https://youtu.be/0VTlIwGt77s");
     await clip.scrollIntoViewIfNeeded();
-    await clip.evaluate((video: HTMLVideoElement) => video.play());
+    await expect(page.getByRole("button", { name: "Pause demo" })).toBeVisible();
+    await expect(clip).toHaveJSProperty("controls", false);
     await expect.poll(() => clip.evaluate((video: HTMLVideoElement) => video.currentTime)).toBeGreaterThan(0);
+    await page.getByRole("button", { name: "Pause demo" }).click();
+    await expect(clip).toHaveJSProperty("paused", true);
+    await page.getByRole("button", { name: "Play demo" }).click();
+    await expect(clip).toHaveJSProperty("paused", false);
   }
   for (const path of ["/", "/projects/energy/"]) {
     await page.goto(path);
@@ -325,4 +331,70 @@ test("project demos play inline and link to the full projects", async ({ page })
     await dashboard.evaluate((img: HTMLImageElement) => img.decode());
     await expect(page.getByRole("link", { name: "Explore GridIQ" })).toHaveAttribute("href", "https://gridiq-five.vercel.app/");
   }
+});
+
+
+test("reduced motion leaves the gesture demo paused", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/projects/aircontrol/");
+  const clip = page.locator(".project-demo video");
+  await clip.scrollIntoViewIfNeeded();
+  await expect(page.getByRole("button", { name: "Play demo" })).toBeVisible();
+  await expect(clip).toHaveJSProperty("paused", true);
+});
+
+test("arcade panel supports play, pause and puzzle turns", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.goto("/");
+  await page.locator("#contact + #arcade").getByRole("link", { name: "Launch Arcade" }).click();
+  await expect(page).toHaveURL(/\/games\/$/);
+  await noOverflow(page);
+  await page.getByRole("button", { name: "Start game" }).click();
+  const status = page.getByRole("status");
+  await expect(status).toContainText("1/36");
+  await page.keyboard.press("Escape");
+  await expect(status).toContainText("Paused");
+  await page.getByRole("button", { name: /Pixel Pairs/ }).click();
+  await page.getByRole("button", { name: "Tile 1, hidden" }).click();
+  await page.getByRole("button", { name: "Tile 2, hidden" }).click();
+  await expect(status).toContainText("Turns 1");
+  await page.getByRole("button", { name: /Switchboard/ }).click();
+  for (const id of [1, 4, 6, 10, 15]) {
+    await page.getByRole("button", { name: new RegExp("Tile " + id + ",") }).click();
+  }
+  await expect(status).toContainText("Solved!");
+  await page.getByRole("button", { name: "Restart" }).click();
+  await expect(status).toContainText("Turns 0");
+  await noOverflow(page);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await noOverflow(page);
+});
+
+test("Snake grows, turns, pauses and restarts after a wall collision", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 });
+  await page.goto("/games/");
+  await page.getByRole("button", { name: /Snake/ }).click();
+  await noOverflow(page);
+  const status = page.getByRole("status");
+  const head = page.getByRole("img", { name: /Snake board/ }).locator("g").nth(1);
+  await page.clock.install();
+  await page.clock.pauseAt(new Date(Date.now() + 2000));
+  await page.getByRole("button", { name: "Start game" }).click();
+  await page.keyboard.press("ArrowLeft");
+  await page.clock.runFor(900);
+  await expect(status).toContainText("Score 1");
+  await page.keyboard.press("ArrowUp");
+  await page.clock.runFor(220);
+  await expect(head).toHaveAttribute("transform", "translate(210 150)");
+  await page.getByRole("button", { name: "Move right" }).click();
+  await page.clock.runFor(220);
+  await expect(head).toHaveAttribute("transform", "translate(230 150)");
+  await page.keyboard.press("Escape");
+  await page.clock.runFor(3000);
+  await expect(status).toContainText("Paused");
+  await page.getByRole("button", { name: "Resume" }).click();
+  await page.clock.runFor(2000);
+  await expect(status).toContainText("Game over");
+  await page.getByRole("button", { name: "Play again" }).click();
+  await expect(status).toContainText("Score 0");
 });
