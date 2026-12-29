@@ -25,7 +25,7 @@ Use this external viewer for all Resume CTAs, opening a new tab with `rel="noope
 ## Experience
 
 ### Spindle Strategy
-- Software Developer Intern, Toronto, ON, April–August 2026.
+- Software Engineering Intern, Toronto, ON, April–August 2026 (title confirmed by owner 2026-12-28; the resume PDF reviewed 2026-11-01 says Software Developer Intern).
 - Automated a manual consulting/reporting process, reducing report generation from months to weeks.
 - Built a strategic planning web application on Google Cloud Platform, with Google Apps Script as the backbone and JavaScript core logic/functions.
 - Resume reports approximately 20× lower processing time and cost compared with the agency’s manual process. This is a source-reported result, not independently benchmarked by the portfolio agent.

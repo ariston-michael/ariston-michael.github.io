@@ -6,7 +6,7 @@ The owner-designated Google Drive file was verified as `Ariston_Michael.pdf`, on
 
 Verified viewer: https://drive.google.com/file/d/12eRwVk3GQKjr0FVYOY-IFkmr66rd0er_/view
 
-The source resolved Spindle Strategy’s Software Developer Intern role (Toronto, April–August 2026), application stack, reporting/review workflow, source-reported impact and UI/UX work. FireGuard XR now has a source-supported case study covering Python/FastAPI, React/TypeScript, Docker, 8+ API integrations and Three.js/React Three Fiber simulation. Skills match the resume without proficiency ratings. AirControl gesture counts/calibration and Seneca Energy ranking factors were expanded accurately.
+The source resolved Spindle Strategy’s Software Engineering Intern role (Toronto, April–August 2026), application stack, reporting/review workflow, source-reported impact and UI/UX work. FireGuard XR now has a source-supported case study covering Python/FastAPI, React/TypeScript, Docker, 8+ API integrations and Three.js/React Three Fiber simulation. Skills match the resume without proficiency ratings. AirControl gesture counts/calibration and Seneca Energy ranking factors were expanded accurately.
 
 PDF annotations supplied these links, each confirmed public by repository metadata and signed-out HTTP 200:
 

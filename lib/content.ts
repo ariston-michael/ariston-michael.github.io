@@ -234,7 +234,7 @@ export type Experience = {
 export const experience: readonly Experience[] = [
   {
     organization: "Spindle Strategy",
-    role: "Software Developer Intern",
+    role: "Software Engineering Intern",
     date: "Apr – Aug 2026",
     location: "Toronto, ON",
     details: [
