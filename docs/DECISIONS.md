@@ -239,3 +239,7 @@ Use native, user-started video with a poster and no preload to keep the homepage
 The owner requested automatic playback. Keep the 14-second silent clip, pause it offscreen and respect manual pauses and reduced motion. Native controls remain available without JavaScript.
 
 Keep games in a separate static /games/ route linked from a dedicated panel after Contact so the portfolio does not load the game code. Use original graphics and rules inspired by the circular paddle in the supplied recording. No recording or audio is bundled.
+
+## 2026-12-30 — Contact portrait
+
+The owner requested an unobstructed portrait. Remove the visible playback toggle and its tab stop. The silent clip still follows the system motion preference. AirControl and arcade controls are independent.

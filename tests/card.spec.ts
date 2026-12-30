@@ -192,7 +192,7 @@ test.describe("Ariston OS contact card", () => {
     expect(failures).toEqual([]);
   });
 
-  test("moving portrait plays silently and can be paused", async ({
+  test("moving portrait loops silently without overlay controls", async ({
     page,
     browserName,
   }) => {
@@ -212,16 +212,8 @@ test.describe("Ariston OS contact card", () => {
         el.paused,
       ]),
     ).toEqual([true, true, false]);
-    const pause = page.getByRole("button", { name: "Pause moving portrait" });
-    const box = await pause.boundingBox();
-    expect(box?.width).toBeGreaterThanOrEqual(24);
-    expect(box?.height).toBeGreaterThanOrEqual(24);
-    await pause.click();
-    const play = page.getByRole("button", { name: "Play moving portrait" });
-    await expect(play).toBeVisible();
-    expect(await clip.evaluate((el: HTMLVideoElement) => el.paused)).toBe(true);
-    await play.click();
-    await expect(pause).toBeVisible();
+    await expect(clip).toHaveJSProperty("controls", false);
+    await expect(page.getByRole("button", { name: /moving portrait/ })).toHaveCount(0);
     await expect(page.locator('[data-portrait="photo"]')).toHaveCount(1);
     expect(failures).toEqual([]);
   });
@@ -246,24 +238,11 @@ test.describe("Ariston OS contact card", () => {
         ? "Alt+Tab"
         : "Tab";
     await openCard(page, 390);
-    const toggle = page.getByRole("button", { name: /moving portrait/ });
-    // Autoplay adds the pause button asynchronously. Settle the tab order
-    // before walking it on engines that support the supplied H.264 clip.
-    if (
-      hasLivePortrait &&
-      (browserName !== "webkit" || process.platform === "darwin")
-    ) {
-      await expect(toggle).toBeVisible();
-    }
     await page.keyboard.press(tab);
     await expect(page.locator(".skip-link")).toBeFocused();
     for (const action of ["Minimize", "Maximize", "Close"]) {
       await page.keyboard.press(tab);
       await expect(page.getByRole("button", { name: `${action} contact.card`, exact: true })).toBeFocused();
-    }
-    if ((await toggle.count()) > 0) {
-      await page.keyboard.press(tab);
-      await expect(toggle).toBeFocused();
     }
     for (const id of actionOrder) {
       await page.keyboard.press(tab);
