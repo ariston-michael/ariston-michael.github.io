@@ -6,7 +6,7 @@ The selected implementation is Claude’s dedicated `components/card` window at 
 
 - `app/card/page.tsx`: server-rendered route, canonical/Open Graph/Twitter metadata, telephone auto-detection disabled, navy theme color `#20364e`, safe-area viewport.
 - `components/card/AristonCard.tsx`: independent desktop/window, one focusable `main#main`, owner-approved portrait (with an accessible placeholder fallback), five tap-friendly actions and education details. No portfolio navigation. Client JavaScript supports the optional live portrait and shared minimize/maximize/close/reopen controls.
-- `components/card/LivePortrait.tsx`: optional silent loop over the photo, with a pause/play button. Not rendered under reduced motion, without JavaScript, or when `public/media/ariston-portrait.mp4` is absent at build time.
+- `components/card/LivePortrait.tsx`: optional silent loop over the photo, without overlay controls. Not rendered under reduced motion, without JavaScript, or when `public/media/ariston-portrait.mp4` is absent at build time.
 - `components/card/PixelArt.tsx`: original pixel renderer, avatar and icons. The placeholder is generic art, not a likeness; a visible label accompanies its accessible name.
 - `components/card/card.module.css`: scoped card layout, 60–64px actions, focus/forced-color/reduced-motion handling. No perpetual sparkle/blink or boot animation.
 - `app/tokens.css`: shared navy/grid/cream/sage/blue/beige/ink and system display/body fonts; both portfolio/global and card/scoped styles use them. The root layout supplies only reset/tokens/skip link, not a persistent header or background controller. The card paints its own static grid.

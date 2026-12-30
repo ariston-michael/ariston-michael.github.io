@@ -270,31 +270,6 @@
 .livePortrait[data-live-portrait="ready"] {
   opacity: 1;
 }
-.portraitToggle {
-  position: absolute;
-  right: 8px;
-  bottom: 8px;
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-  padding: 0;
-  border: 2px solid var(--navy-900);
-  background: var(--paper);
-  color: var(--navy-900);
-  cursor: pointer;
-}
-.portraitToggle svg {
-  width: 12px;
-  height: 12px;
-  fill: currentColor;
-}
-/* The frame's clip-path would cut an outer ring, so draw it inside. */
-.portraitToggle:focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: -3px;
-}
 .placeholder {
   display: grid;
   place-items: end center;
