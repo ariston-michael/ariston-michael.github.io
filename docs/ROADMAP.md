@@ -239,3 +239,4 @@ Physical NFC/Contacts import and assistive-technology/toolbar-zoom checks remain
 ## 2026-12-30 — Contact portrait
 
 - [x] Remove the portrait playback overlay while keeping silent looping and the reduced-motion photo.
+- [x] Publish and verify the unobstructed portrait via Pages run 52687786642.
