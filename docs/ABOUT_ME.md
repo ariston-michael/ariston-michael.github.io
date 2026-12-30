@@ -69,7 +69,8 @@ Use this external viewer for all Resume CTAs, opening a new tab with `rel="noope
 ### Chicken Shooter
 - Previously owner verified: Roblox game with solo wave-based play, custom 3D assets, scoring and multi-device controls.
 - Not included in the reviewed one-page resume; retain these owner facts without attributing them to the PDF.
-- Cooperative mode and public game/repository URLs remain TODO.
+- The current version is the owner's Roblox place "Chicken Shooter" (TinyChaosHQ, place 111628702387637), confirmed by the owner on 2026-12-30. Its code handles mouse, keyboard, gamepad and touch input.
+- Public game/repository URLs remain TODO.
 
 ## Technical skills — resume-listed, without proficiency ratings
 
