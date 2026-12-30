@@ -59,7 +59,6 @@ Silent H.264/VP9 loops, 1280×720, made at the owner's request to match the AirC
 
 - **GridIQ (14 s):** the map segment is real frames of the [live site](https://gridiq-five.vercel.app/), stepped through its own fly-to animation, with Mapbox/OpenStreetMap credits in frame and repeated below. The City Model segment is the repository's own code and facility data running locally. `gridiq/dashboard.webp` is no longer referenced.
 - **FireGuard XR (13 s):** the repository's own frontend, backend and risk model running locally on fixed sample weather, labelled "Sample weather data" in the clip and caption. The unlicensed forest wallpaper, map panel and news feed are excluded, so the earlier rights decision stands. Displayed scores, including Prediction Confidence, are app output and not accuracy claims.
-- **Chicken Shooter:** no recording yet; the card keeps its concept art.
 
 SHA-256 under public/media/projects
 - `gridiq/walkthrough.mp4` — `e776ad58f6d4ee6a1828b2a3feacad9816c735409b9b686f12babf12d5cbeaa5`
@@ -68,3 +67,12 @@ SHA-256 under public/media/projects
 - `fireguard-xr/walkthrough.mp4` — `322b322c4c43003b4ac99923264512fe63d2a9228a76f8a3d6d8c1465db2e5d2`
 - `fireguard-xr/walkthrough.webm` — `fe0a52f74dbe669e02a4e5c902629f5d24da19cdd219dfde6caec029c62fbb71`
 - `fireguard-xr/walkthrough-poster.jpg` — `05d6b86060802866bb87f83350e5fc023aaa67d6a3f301752443a4e065dd933e`
+
+## Chicken Shooter gameplay — 2026-12-30
+
+Silent H.264/VP9 loop, 1280×720, 18 s, made at the owner's request. It is real gameplay from the owner's Roblox place 111628702387637, recorded in Roblox Studio, cropped to 16:9 and cut from levels 1, 5 and 6. The game's own Studio test tools flew the ship and unlocked later levels, ships and weapons. No audio or player names are included.
+
+SHA-256 under public/media/projects
+- `chicken-shooter/gameplay.mp4` — `a0045ae0400ddc7d832199257fce7c87494b37d7e667a9883941c433e411785a`
+- `chicken-shooter/gameplay.webm` — `05c8c63d7d86e3dfb06b0a22b4f3895e96bf656db2278e83ab4b7f83499f00ce`
+- `chicken-shooter/poster.jpg` — `589f3a513936a0cc344ebec2fa94fd0b00c593c08dc555e0d4e49021fbdabed3`
