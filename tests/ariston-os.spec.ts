@@ -308,13 +308,13 @@ test("touch card navigation works on a phone", async ({ browser }) => {
   await context.close();
 });
 
-test("project demos play inline and link to the full projects", async ({ page }) => {
-  for (const [id, name, link, href] of [
-    ["aircontrol", "AirControl", "Full video on YouTube", "https://youtu.be/0VTlIwGt77s"],
-    ["energy", "GridIQ", "Explore GridIQ", "https://gridiq-five.vercel.app/"],
-    ["fireguard", "FireGuard XR", null, null],
-    ["chicken", "Chicken Shooter", null, null],
-  ]) {
+for (const [id, name, link, href] of [
+  ["aircontrol", "AirControl", "Full video on YouTube", "https://youtu.be/0VTlIwGt77s"],
+  ["energy", "GridIQ", "Explore GridIQ", "https://gridiq-five.vercel.app/"],
+  ["fireguard", "FireGuard XR", null, null],
+  ["chicken", "Chicken Shooter", null, null],
+] as const) {
+  test(`${name} plays inline on the homepage and project page`, async ({ page }) => {
     for (const path of ["/", `/projects/${id}/`]) {
       await page.goto(path);
       const demo = page.locator(`.project-${id} .project-demo`);
@@ -322,7 +322,7 @@ test("project demos play inline and link to the full projects", async ({ page })
       await expect(clip).toHaveJSProperty("loop", true);
       await expect(clip).toHaveJSProperty("muted", true);
       if (link) {
-        await expect(demo.getByRole("link", { name: link })).toHaveAttribute("href", href!);
+        await expect(demo.getByRole("link", { name: link })).toHaveAttribute("href", href);
       }
       await clip.scrollIntoViewIfNeeded();
       const pause = demo.getByRole("button", { name: `Pause demo: ${name}` });
@@ -334,8 +334,8 @@ test("project demos play inline and link to the full projects", async ({ page })
       await demo.getByRole("button", { name: `Play demo: ${name}` }).click();
       await expect(clip).toHaveJSProperty("paused", false);
     }
-  }
-});
+  });
+}
 
 test("reduced motion leaves the gesture demo paused", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
