@@ -309,30 +309,32 @@ test("touch card navigation works on a phone", async ({ browser }) => {
 });
 
 test("project demos play inline and link to the full projects", async ({ page }) => {
-  for (const path of ["/", "/projects/aircontrol/"]) {
-    await page.goto(path);
-    const clip = page.locator(".project-demo video");
-    await expect(clip).toHaveJSProperty("loop", true);
-    await expect(clip).toHaveJSProperty("muted", true);
-    await expect(page.getByRole("link", { name: "Full video on YouTube" })).toHaveAttribute("href", "https://youtu.be/0VTlIwGt77s");
-    await clip.scrollIntoViewIfNeeded();
-    await expect(page.getByRole("button", { name: "Pause demo" })).toBeVisible();
-    await expect(clip).toHaveJSProperty("controls", false);
-    await expect.poll(() => clip.evaluate((video: HTMLVideoElement) => video.currentTime)).toBeGreaterThan(0);
-    await page.getByRole("button", { name: "Pause demo" }).click();
-    await expect(clip).toHaveJSProperty("paused", true);
-    await page.getByRole("button", { name: "Play demo" }).click();
-    await expect(clip).toHaveJSProperty("paused", false);
-  }
-  for (const path of ["/", "/projects/energy/"]) {
-    await page.goto(path);
-    const dashboard = page.getByRole("img", { name: /Open GridIQ/ });
-    await dashboard.scrollIntoViewIfNeeded();
-    await dashboard.evaluate((img: HTMLImageElement) => img.decode());
-    await expect(page.getByRole("link", { name: "Explore GridIQ" })).toHaveAttribute("href", "https://gridiq-five.vercel.app/");
+  for (const [id, name, link, href] of [
+    ["aircontrol", "AirControl", "Full video on YouTube", "https://youtu.be/0VTlIwGt77s"],
+    ["energy", "GridIQ", "Explore GridIQ", "https://gridiq-five.vercel.app/"],
+    ["fireguard", "FireGuard XR", null, null],
+  ]) {
+    for (const path of ["/", `/projects/${id}/`]) {
+      await page.goto(path);
+      const demo = page.locator(`.project-${id} .project-demo`);
+      const clip = demo.locator("video");
+      await expect(clip).toHaveJSProperty("loop", true);
+      await expect(clip).toHaveJSProperty("muted", true);
+      if (link) {
+        await expect(demo.getByRole("link", { name: link })).toHaveAttribute("href", href!);
+      }
+      await clip.scrollIntoViewIfNeeded();
+      const pause = demo.getByRole("button", { name: `Pause demo: ${name}` });
+      await expect(pause).toBeVisible();
+      await expect(clip).toHaveJSProperty("controls", false);
+      await expect.poll(() => clip.evaluate((video: HTMLVideoElement) => video.currentTime)).toBeGreaterThan(0);
+      await pause.click();
+      await expect(clip).toHaveJSProperty("paused", true);
+      await demo.getByRole("button", { name: `Play demo: ${name}` }).click();
+      await expect(clip).toHaveJSProperty("paused", false);
+    }
   }
 });
-
 
 test("reduced motion leaves the gesture demo paused", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
