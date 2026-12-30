@@ -240,3 +240,9 @@ Physical NFC/Contacts import and assistive-technology/toolbar-zoom checks remain
 
 - [x] Remove the portrait playback overlay while keeping silent looping and the reduced-motion photo.
 - [x] Publish and verify the unobstructed portrait via Pages run 52687786642.
+
+## 2026-12-30 — Project walkthroughs
+
+- [x] Add silent walkthrough loops for GridIQ and FireGuard XR to the homepage and project pages.
+- [ ] Record Chicken Shooter gameplay and add its `demo.clip` entry.
+- [ ] Publish and verify the loops on the live site.
