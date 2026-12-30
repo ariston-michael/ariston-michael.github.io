@@ -313,6 +313,7 @@ test("project demos play inline and link to the full projects", async ({ page })
     ["aircontrol", "AirControl", "Full video on YouTube", "https://youtu.be/0VTlIwGt77s"],
     ["energy", "GridIQ", "Explore GridIQ", "https://gridiq-five.vercel.app/"],
     ["fireguard", "FireGuard XR", null, null],
+    ["chicken", "Chicken Shooter", null, null],
   ]) {
     for (const path of ["/", `/projects/${id}/`]) {
       await page.goto(path);
