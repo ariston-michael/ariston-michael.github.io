@@ -1,31 +1,19 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import type { Project } from "@/lib/content";
 
 export function ProjectDemo({ project }: { project: Project }) {
   if (!project.demo) return null;
-  if (project.id === "aircontrol") return <GestureLoop {...project.demo} />;
-  return (
-    <figure className="project-demo">
-      <a href={project.demo.href}>
-        <Image
-          src="/media/projects/gridiq/dashboard.webp"
-          width={1280}
-          height={720}
-          alt="Open GridIQ’s map of critical facilities across Greater Toronto, with priority scores and a ranked shortlist"
-        />
-      </a>
-      <figcaption>
-        <span>© Mapbox · © OpenStreetMap</span>
-        <a href={project.demo.href}>{project.demo.label}</a>
-      </figcaption>
-    </figure>
-  );
+  return <DemoLoop name={project.name} {...project.demo} />;
 }
 
-function GestureLoop({ href, label }: { href: string; label: string }) {
+function DemoLoop({
+  name,
+  clip,
+  note,
+  link,
+}: { name: string } & NonNullable<Project["demo"]>) {
   const ref = useRef<HTMLVideoElement>(null);
   const [ready, setReady] = useState(false);
   const [playing, setPlaying] = useState(false);
@@ -83,27 +71,26 @@ function GestureLoop({ href, label }: { href: string; label: string }) {
         onPause={() => setPlaying(false)}
         playsInline
         preload="none"
-        width={960}
-        height={540}
-        poster="/media/projects/aircontrol/poster.jpg"
-        aria-label="Ariston raises both hands, then opens and closes one hand in front of a laptop running AirControl. Silent demo."
+        width={clip.width}
+        height={clip.height}
+        poster={clip.poster}
+        aria-label={clip.alt}
       >
-        <source
-          src="/media/projects/aircontrol/gestures.mp4"
-          type="video/mp4"
-        />
-        <source
-          src="/media/projects/aircontrol/gestures.webm"
-          type="video/webm"
-        />
+        <source src={`${clip.src}.mp4`} type="video/mp4" />
+        <source src={`${clip.src}.webm`} type="video/webm" />
       </video>
       <figcaption>
         {ready && (
-          <button type="button" onClick={toggle}>
+          <button
+            type="button"
+            onClick={toggle}
+            aria-label={`${playing ? "Pause" : "Play"} demo: ${name}`}
+          >
             {playing ? "Pause demo" : "Play demo"}
           </button>
         )}
-        <a href={href}>{label}</a>
+        {note && <span>{note}</span>}
+        {link && <a href={link.href}>{link.label}</a>}
       </figcaption>
     </figure>
   );

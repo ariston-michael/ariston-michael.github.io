@@ -4,7 +4,6 @@ import { useState } from "react";
 import { projects } from "@/lib/content";
 import { ProjectVisual } from "./ProjectVisual";
 import { WindowBar } from "./OSWindow";
-import Image from "next/image";
 import { WindowFrame } from "./WindowFrame";
 const filters = ["All projects", "Web & data", "Interactive"] as const;
 type Filter = (typeof filters)[number];
@@ -75,20 +74,7 @@ export function ProjectExplorer() {
                 href={`/projects/${project.id}/`}
                 aria-label={`Read ${project.name} case study`}
               >
-                {project.id === "fireguard" ? (
-                  <figure>
-                    <Image
-                      src="/media/projects/fireguard-xr/fireguard-simulation-1120.jpg"
-                      width={1120}
-                      height={640}
-                      alt="FireGuard XR simulation with low-poly trees and orange wind-driven embers"
-                      loading="lazy"
-                    />
-                    <figcaption>OWNER-CREATED SIMULATION CROP</figcaption>
-                  </figure>
-                ) : (
-                  <ProjectVisual id={project.id} />
-                )}
+                <ProjectVisual id={project.id} />
               </a>
             )}
             <div className="project-body">

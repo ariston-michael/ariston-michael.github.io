@@ -14,7 +14,13 @@ export type Project = {
   technologies: readonly string[];
   todo: string;
   repositoryUrl?: string;
-  demo?: { href: string; label: string };
+  demo?: {
+    /** Silent loop at /media/projects/<folder>/<name>.mp4 and .webm, plus poster.jpg. */
+    clip: { src: string; poster: string; width: number; height: number; alt: string };
+    /** Credit or disclosure that must stay visible beside the clip. */
+    note?: string;
+    link?: { href: string; label: string };
+  };
   study?: {
     headline: string;
     overview: string;
@@ -27,7 +33,16 @@ export const projects: readonly Project[] = [
     id: "aircontrol",
     repositoryUrl: "https://github.com/ariston-michael/BearHacks-2026",
     name: "AirControl",
-    demo: { href: "https://youtu.be/0VTlIwGt77s", label: "Full video on YouTube" },
+    demo: {
+      clip: {
+        src: "/media/projects/aircontrol/gestures",
+        poster: "/media/projects/aircontrol/poster.jpg",
+        width: 960,
+        height: 540,
+        alt: "Ariston raises both hands, then opens and closes one hand in front of a laptop running AirControl. Silent demo.",
+      },
+      link: { href: "https://youtu.be/0VTlIwGt77s", label: "Full video on YouTube" },
+    },
     category: "Human–computer interaction",
     distinction: "BearHacks 2026 · Top 10",
     description:
@@ -63,7 +78,17 @@ export const projects: readonly Project[] = [
     id: "energy",
     repositoryUrl: "https://github.com/ariston-michael/Seneca-Energy-Hackathon",
     name: "GridIQ",
-    demo: { href: "https://gridiq-five.vercel.app/", label: "Explore GridIQ" },
+    demo: {
+      clip: {
+        src: "/media/projects/gridiq/walkthrough",
+        poster: "/media/projects/gridiq/poster.jpg",
+        width: 1280,
+        height: 720,
+        alt: "GridIQ filters facilities across Greater Toronto by minimum score, flies to the top-ranked hospital in Oakville, runs an Island Mode simulation, then orbits the 3D city model. Silent demo.",
+      },
+      note: "© Mapbox · © OpenStreetMap",
+      link: { href: "https://gridiq-five.vercel.app/", label: "Explore GridIQ" },
+    },
     category: "Energy & geospatial",
     distinction: "Seneca Energy Hackathon · Finalist",
     description:
@@ -99,6 +124,16 @@ export const projects: readonly Project[] = [
     id: "fireguard",
     repositoryUrl: "https://github.com/ariston-michael/fireguard",
     name: "FireGuard XR",
+    demo: {
+      clip: {
+        src: "/media/projects/fireguard-xr/walkthrough",
+        poster: "/media/projects/fireguard-xr/walkthrough-poster.jpg",
+        width: 1280,
+        height: 720,
+        alt: "FireGuard XR shows a high wildfire risk score, orbits a 3D simulation of fire spreading through low-poly trees, then shows a seven-day fire-risk forecast. Silent demo.",
+      },
+      note: "Sample weather data",
+    },
     category: "Wildfire intelligence",
     distinction: "Full-stack project · February 2026",
     description:
@@ -112,7 +147,7 @@ export const projects: readonly Project[] = [
       "Three.js",
       "React Three Fiber",
     ],
-    todo: "Live demo and screenshots: TODO verify.",
+    todo: "Public live demo: TODO verify.",
     study: {
       headline: "Wildfire intelligence, in context.",
       overview:
@@ -135,7 +170,7 @@ export const projects: readonly Project[] = [
         },
       ],
       boundary:
-        "Project dated February 2026 in the resume. API count, stack, and simulation scope are source-supported; scientific validation, prediction accuracy, external provider names, screenshots, and live demo are not verified.",
+        "Project dated February 2026 in the resume. API count, stack, and simulation scope are source-supported; the demo above runs the real app and risk model on sample weather data. Scientific validation, prediction accuracy, external provider names, and a public live demo are not verified.",
     },
   },
   {
