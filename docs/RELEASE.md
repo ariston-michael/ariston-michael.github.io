@@ -1,3 +1,9 @@
+# Contact portrait — published 2026-12-30 (America/Toronto)
+
+The owner approved publication. PR #20 integrated the portrait change. [PR #21](https://github.com/ariston-michael/ariston-michael.github.io/pull/21) merged as `0c78e5b4bed988ed6ac6bad8476f97533311d600`. The [Pages release](https://github.com/ariston-michael/ariston-michael.github.io/actions/runs/52687786642) passed with 233 browser tests and one skip.
+
+Live Chrome confirmed silent looping without overlay controls and the reduced-motion still at 390 and 1440 px. The portrait media and vCard matched the local export.
+
 # Ariston Arcade and AirControl loop — published 2026-12-29 (America/Toronto)
 
 The owner approved publication. PR #18 integrated the arcade and gesture loop. [PR #19](https://github.com/ariston-michael/ariston-michael.github.io/pull/19) merged as `66a977e22267ca37fb7754745e2d19815f6363f0`. The [Pages release](https://github.com/ariston-michael/ariston-michael.github.io/actions/runs/52519696364) passed with 233 browser checks and one skip.
@@ -48,7 +54,7 @@ Future publication still requires owner authorization for the reviewed change. W
 
 ## Rollback
 
-Current known-good release is `66a977e22267ca37fb7754745e2d19815f6363f0`, run 52519696364. Previous production was `dacd91ac5157da409c95da6eb0abfa059b1900ea`, run 52510659459. Verify eligibility and obtain rollback authorization before rerunning a historical release. No rollback was performed.
+Current known-good release is `0c78e5b4bed988ed6ac6bad8476f97533311d600`, run 52687786642. Previous production was `66a977e22267ca37fb7754745e2d19815f6363f0`, run 52519696364. Verify eligibility and obtain rollback authorization before rerunning a historical release. No rollback was performed.
 
 For an authorized rollback, first verify the intended historical SHA/run, eligibility and retained media. Use **Re-run all jobs** on an eligible successful Approved Pages release so it builds that exact historical source under its original approval context; never reset/force-push main or upload the source root. If no eligible run can be rebuilt, prepare a reviewed revert/fix PR and obtain the required rollback authorization, then use the normal exact-SHA workflow. Verify the live result and record it. Detailed historical instructions follow.
 

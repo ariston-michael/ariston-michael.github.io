@@ -243,3 +243,7 @@ Keep games in a separate static /games/ route linked from a dedicated panel afte
 ## 2026-12-30 — Contact portrait
 
 The owner requested an unobstructed portrait. Remove the visible playback toggle and its tab stop. The silent clip still follows the system motion preference. AirControl and arcade controls are independent.
+
+## 2026-12-30 — Walkthrough loops for GridIQ and FireGuard XR
+
+The owner requested video on every project card. Reuse the AirControl player through a `demo.clip` entry in `lib/content.ts`, so a new project needs only media files and data. Play buttons carry the project name because several loops share the homepage. Keep credits and the sample-data disclosure visible beside each clip.

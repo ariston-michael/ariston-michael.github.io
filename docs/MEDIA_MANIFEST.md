@@ -52,3 +52,19 @@ SHA-256 under public/media/projects
 - `aircontrol/gestures.webm` — `89d05a37a3b6c41a4ea5490c23089b4dc10f0d733bfcf37c41dd7a3c3a2d724b`
 - `aircontrol/poster.jpg` — `fc6ba4ac904d82686e0f5157f1382d2d1ff3612d1660b7f34ae9c73b55dbf47b`
 - `gridiq/dashboard.webp` — `b61219f7f6e9bf0901cba9dc913903018187f559508711daf1394ed4480885b7`
+
+## GridIQ and FireGuard XR walkthroughs — 2026-12-30
+
+Silent H.264/VP9 loops, 1280×720, made at the owner's request to match the AirControl card.
+
+- **GridIQ (14 s):** the map segment is real frames of the [live site](https://gridiq-five.vercel.app/), stepped through its own fly-to animation, with Mapbox/OpenStreetMap credits in frame and repeated below. The City Model segment is the repository's own code and facility data running locally. `gridiq/dashboard.webp` is no longer referenced.
+- **FireGuard XR (13 s):** the repository's own frontend, backend and risk model running locally on fixed sample weather, labelled "Sample weather data" in the clip and caption. The unlicensed forest wallpaper, map panel and news feed are excluded, so the earlier rights decision stands. Displayed scores, including Prediction Confidence, are app output and not accuracy claims.
+- **Chicken Shooter:** no recording yet; the card keeps its concept art.
+
+SHA-256 under public/media/projects
+- `gridiq/walkthrough.mp4` — `e776ad58f6d4ee6a1828b2a3feacad9816c735409b9b686f12babf12d5cbeaa5`
+- `gridiq/walkthrough.webm` — `f34479ae86b19981f2e8d4e7688191fd0aa31da862c5df6aee47f34b3161c03e`
+- `gridiq/poster.jpg` — `eb22a9a2b4b85297423b5bd9559cc2f0bcdc6b9820a6288b97e49b5bde86ee19`
+- `fireguard-xr/walkthrough.mp4` — `322b322c4c43003b4ac99923264512fe63d2a9228a76f8a3d6d8c1465db2e5d2`
+- `fireguard-xr/walkthrough.webm` — `fe0a52f74dbe669e02a4e5c902629f5d24da19cdd219dfde6caec029c62fbb71`
+- `fireguard-xr/walkthrough-poster.jpg` — `05d6b86060802866bb87f83350e5fc023aaa67d6a3f301752443a4e065dd933e`
