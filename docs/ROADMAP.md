@@ -234,3 +234,8 @@ Physical NFC/Contacts import and assistive-technology/toolbar-zoom checks remain
 - [x] Loop AirControl when visible and keep an accessible pause control.
 - [x] Link the arcade panel between Contact and the footer to /games/ with Orbit Break, Pixel Pairs and Switchboard.
 - [x] Add Snake with arrow keys, swipes and on-screen controls.
+- [x] Publish the arcade and automatic demo loop via Pages run 52519696364 and verify the live site.
+
+## 2026-12-30 — Contact portrait
+
+- [x] Remove the portrait playback overlay while keeping silent looping and the reduced-motion photo.
