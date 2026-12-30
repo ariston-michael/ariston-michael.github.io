@@ -245,4 +245,4 @@ Physical NFC/Contacts import and assistive-technology/toolbar-zoom checks remain
 
 - [x] Add silent walkthrough loops for GridIQ and FireGuard XR to the homepage and project pages.
 - [ ] Record Chicken Shooter gameplay and add its `demo.clip` entry.
-- [ ] Publish and verify the loops on the live site.
+- [x] Publish and verify the GridIQ and FireGuard XR loops via Pages run 52696912377.

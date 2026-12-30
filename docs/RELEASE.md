@@ -1,3 +1,9 @@
+# GridIQ and FireGuard XR walkthroughs — published 2026-12-30 (America/Toronto)
+
+The owner approved PR #22. [PR #23](https://github.com/ariston-michael/ariston-michael.github.io/pull/23) merged as `524471593c82d0d47ae8d7c6c141893abdb47110`. The [Pages release](https://github.com/ariston-michael/ariston-michael.github.io/actions/runs/52696912377) passed with 233 browser tests and one skip.
+
+Live Chrome verified silent autoplay, looping, pause and resume on the homepage and both project pages at 390 and 1440 px. All seven routes loaded. Both MP4s, both WebMs, both posters, the portrait assets and the vCard matched the local export byte for byte.
+
 # Contact portrait — published 2026-12-30 (America/Toronto)
 
 The owner approved publication. PR #20 integrated the portrait change. [PR #21](https://github.com/ariston-michael/ariston-michael.github.io/pull/21) merged as `0c78e5b4bed988ed6ac6bad8476f97533311d600`. The [Pages release](https://github.com/ariston-michael/ariston-michael.github.io/actions/runs/52687786642) passed with 233 browser tests and one skip.
@@ -54,7 +60,7 @@ Future publication still requires owner authorization for the reviewed change. W
 
 ## Rollback
 
-Current known-good release is `0c78e5b4bed988ed6ac6bad8476f97533311d600`, run 52687786642. Previous production was `66a977e22267ca37fb7754745e2d19815f6363f0`, run 52519696364. Verify eligibility and obtain rollback authorization before rerunning a historical release. No rollback was performed.
+Current known-good release is `524471593c82d0d47ae8d7c6c141893abdb47110`, run 52696912377. Previous production was `0c78e5b4bed988ed6ac6bad8476f97533311d600`, run 52687786642. Verify eligibility and obtain rollback authorization before rerunning a historical release. No rollback was performed.
 
 For an authorized rollback, first verify the intended historical SHA/run, eligibility and retained media. Use **Re-run all jobs** on an eligible successful Approved Pages release so it builds that exact historical source under its original approval context; never reset/force-push main or upload the source root. If no eligible run can be rebuilt, prepare a reviewed revert/fix PR and obtain the required rollback authorization, then use the normal exact-SHA workflow. Verify the live result and record it. Detailed historical instructions follow.
 
