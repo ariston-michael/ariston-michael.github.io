@@ -176,12 +176,22 @@ export const projects: readonly Project[] = [
   {
     id: "chicken",
     name: "Chicken Shooter",
+    demo: {
+      clip: {
+        src: "/media/projects/chicken-shooter/gameplay",
+        poster: "/media/projects/chicken-shooter/poster.jpg",
+        width: 1280,
+        height: 720,
+        alt: "Chicken Shooter gameplay: a ship launches from a space hangar, shoots waves of colorful chickens, clears the screen with a missile, then fights the boss King Clucksworth. Silent demo.",
+      },
+      note: "Roblox gameplay",
+    },
     category: "Game development",
     distinction: "Built on Roblox",
     description:
       "A solo wave-based Roblox game with custom 3D assets, scoring, and multi-device controls.",
     technologies: ["Roblox", "3D assets", "Multi-device controls"],
-    todo: "Public link and cooperative mode status: TODO verify.",
+    todo: "Public link: TODO verify.",
     study: {
       headline: "One player. Wave after wave.",
       overview:
@@ -198,11 +208,11 @@ export const projects: readonly Project[] = [
         {
           title: "Multi-device controls",
           description:
-            "Controls support multiple devices. Specific device coverage has not yet been verified.",
+            "Fly with a mouse, keyboard, gamepad or touchscreen.",
         },
       ],
       boundary:
-        "Cooperative mode status, public game URL, player metrics, and technical implementation details are not yet verified.",
+        "The demo above is gameplay from the current version, recorded in Roblox Studio. A public game link and player numbers are not yet listed.",
     },
   },
 ];
